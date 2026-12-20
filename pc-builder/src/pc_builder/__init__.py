@@ -1,2 +1,4 @@
+from pc_builder.request_parser import parse_request
+
 def main() -> None:
-    print("Hello from pc-builder!")
+    print(parse_request("Привет, мне нужна сборка ПК для игр, таких как RDR2, Cyberpunk, Dota 2. Я хочу чтобы у меня все тянуло в 60+ FPS, чтобы было без лагов и очень хорошая видеокарта с большой видеопамятью, потому что я еще ML-разработчик, а стоить вся сборка должна быть от 1000 до 2000 долларов"))
