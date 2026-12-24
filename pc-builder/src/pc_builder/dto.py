@@ -98,6 +98,7 @@ class BuildRequest(BaseModel):
             "Soft wishes the user stated: the build is still fine without them, "
             "and they are dropped first when the budget is short. "
             "Examples: 'AMD over Intel', 'white case', 'RGB', 'quiet'. One wish per item."
+            "Write to this field only in English."
         ),
     )
     constraints: list[str] = Field(
@@ -107,6 +108,7 @@ class BuildRequest(BaseModel):
             "Examples: 'Mini-ITX only', 'reuse my current RTX 3060', 'no used parts', "
             "'must fit under a desk 40 cm high'. One limit per item. "
             "The budget goes in budget_from/budget_to, not here."
+            "Write to this field only in English."
         ),
     )
     missing_info: list[str] = Field(
@@ -118,6 +120,7 @@ class BuildRequest(BaseModel):
             "parts the user already has. Do not ask about what you can infer "
             "or what is already filled in another field. "
             "Empty if the request is clear enough to build."
+            "Write to this field on user's language"
         ),
     )
 
