@@ -4,6 +4,7 @@ import json
 
 from pc_builder.validator import Catalog, load_catalog, MODELS
 from pc_builder.tools import search_parts
+from pc_builder.models import Component, CPU, GPU, Motherboard, RAM, Case, PSU
 
 catalog: Catalog = load_catalog()
 
@@ -65,4 +66,4 @@ def run_agent(text: str) -> str:
     raise RuntimeError("agent hasn't done this for 10 loops")
 
 if __name__ == "__main__":
-    print(run_agent("Собери мне игровой ПК за 1500 долларов"))
+    print(run_agent("Собери мне игровой ПК за 1500 долларов. Распиши прям каждую деталь по одной штуке, типо видеокарту, процессор, бп и все остальное прям полностью"))
