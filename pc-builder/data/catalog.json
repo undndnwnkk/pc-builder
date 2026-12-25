@@ -3,7 +3,7 @@
     {
       "id": "cpu-7800x3d",
       "name": "AMD Ryzen 7 7800X3D",
-      "price": 38000,
+      "price": 399,
       "socket": "AM5",
       "memory_types": [
         "DDR5"
@@ -17,7 +17,7 @@
     {
       "id": "cpu-13600k",
       "name": "Intel Core i5-13600K",
-      "price": 26000,
+      "price": 249,
       "socket": "LGA1700",
       "memory_types": [
         "DDR4",
@@ -32,7 +32,7 @@
     {
       "id": "cpu-5600x",
       "name": "AMD Ryzen 5 5600X",
-      "price": 11000,
+      "price": 129,
       "socket": "AM4",
       "memory_types": [
         "DDR4"
@@ -48,7 +48,7 @@
     {
       "id": "mb-b650-tomahawk",
       "name": "MSI MAG B650 TOMAHAWK WIFI",
-      "price": 21000,
+      "price": 199,
       "socket": "AM5",
       "chipset": "B650",
       "form_factor": "ATX",
@@ -60,7 +60,7 @@
     {
       "id": "mb-b760m-ds3h-ddr4",
       "name": "Gigabyte B760M DS3H DDR4",
-      "price": 11000,
+      "price": 109,
       "socket": "LGA1700",
       "chipset": "B760",
       "form_factor": "Micro-ATX",
@@ -72,7 +72,7 @@
     {
       "id": "mb-z390-a",
       "name": "ASUS PRIME Z390-A",
-      "price": 15000,
+      "price": 149,
       "socket": "LGA1151",
       "chipset": "Z390",
       "form_factor": "ATX",
@@ -86,7 +86,7 @@
     {
       "id": "ram-fury-ddr5-6000-32",
       "name": "Kingston FURY Beast DDR5-6000 2x16GB",
-      "price": 11000,
+      "price": 99,
       "memory_type": "DDR5",
       "module_capacity_gb": 16,
       "modules": 2,
@@ -95,7 +95,7 @@
     {
       "id": "ram-lpx-ddr4-3200-16",
       "name": "Corsair Vengeance LPX DDR4-3200 2x8GB",
-      "price": 4000,
+      "price": 39,
       "memory_type": "DDR4",
       "module_capacity_gb": 8,
       "modules": 2,
@@ -104,7 +104,7 @@
     {
       "id": "ram-tz5-ddr5-6400-64",
       "name": "G.Skill Trident Z5 RGB DDR5-6400 2x32GB",
-      "price": 24000,
+      "price": 209,
       "memory_type": "DDR5",
       "module_capacity_gb": 32,
       "modules": 2,
@@ -115,7 +115,7 @@
     {
       "id": "gpu-rtx4070-fe",
       "name": "NVIDIA GeForce RTX 4070 Founders Edition",
-      "price": 60000,
+      "price": 549,
       "length_mm": 244,
       "tdp_w": 200,
       "recommended_psu_w": 650
@@ -123,7 +123,7 @@
     {
       "id": "gpu-rx7800xt",
       "name": "AMD Radeon RX 7800 XT",
-      "price": 55000,
+      "price": 499,
       "length_mm": 267,
       "tdp_w": 263,
       "recommended_psu_w": 700
@@ -131,7 +131,7 @@
     {
       "id": "gpu-rtx4090-strix",
       "name": "ASUS ROG Strix GeForce RTX 4090 OC",
-      "price": 230000,
+      "price": 1999,
       "length_mm": 36,
       "tdp_w": 450,
       "recommended_psu_w": 1000
@@ -141,21 +141,21 @@
     {
       "id": "psu-rm850x",
       "name": "Corsair RM850x",
-      "price": 13000,
+      "price": 139,
       "wattage_w": 850,
       "form_factor": "ATX"
     },
     {
       "id": "psu-sf750",
       "name": "Corsair SF750",
-      "price": 16000,
+      "price": 169,
       "wattage_w": 750,
       "form_factor": "SFX"
     },
     {
       "id": "psu-pure-power-12m-650",
       "name": "be quiet! Pure Power 12 M 650W",
-      "price": 9000,
+      "price": 89,
       "wattage_w": "650W",
       "form_factor": "ATX"
     }
@@ -164,7 +164,7 @@
     {
       "id": "case-north",
       "name": "Fractal Design North",
-      "price": 14000,
+      "price": 139,
       "supported_motherboards": [
         "ATX",
         "Micro-ATX",
@@ -178,7 +178,7 @@
     {
       "id": "case-h5-flow",
       "name": "NZXT H5 Flow",
-      "price": 9000,
+      "price": 89,
       "supported_motherboards": [
         "ATX",
         "Micro-ATX",
@@ -192,7 +192,7 @@
     {
       "id": "case-nr200p",
       "name": "Cooler Master MasterBox NR200P",
-      "price": 10000,
+      "price": 99,
       "supported_motherboards": [
         "Mini-ITX"
       ],
