@@ -1,0 +1,100 @@
+[
+    {
+        "id": "clear_request",
+        "checks": "user wrote all required info, we don't have questions",
+        "text": "Здравствуйте, мне нужна хорошая сборка для игр. Монитор у меня уже есть: 1440p, 144Гц. Компьютер должен тянуть RDR2 и CS2. Должен стоить в диапазоне 2000-3000 USD",
+        "expected": {
+            "budget_from": 2000,
+            "budget_to": 3000,
+            "goals": ["games"],
+            "resolution": "1440p",
+            "refresh_rate_hz": 144,
+            "games": ["Red Dead Redemption 2", "Counter-Strike 2"],
+            "should_ask": false
+        }
+    },
+    {
+        "id": "no_info",
+        "checks": "we don't know for what user will use computer",
+        "text": "Hello, I need a very strong computer",
+        "expected": {
+            "budget_from": null,
+            "budget_to": null,
+            "goals": [],
+            "resolution": null,
+            "refresh_rate_hz": null,
+            "games": [],
+            "should_ask": true
+        }
+    },
+    {
+        "id": "without_budget",
+        "checks": "we don't know a user's budget",
+        "text": "Нужен комп для монтажа в DaVinci Resolve, ну и иногда поиграть в киберпанк. Монитор у меня уже есть, 4К, хочу хотя бы 60 фпс",
+        "expected": {
+            "budget_from": null,
+            "budget_to": null,
+            "goals": ["video_editing", "games"],
+            "resolution": "4k",
+            "refresh_rate_hz": 60,
+            "games": ["Cyberpunk 2077"],
+            "should_ask": true
+        }
+    },
+    {
+        "id": "only_max_budget_no_games",
+        "checks": "'up to' gives only budget_to, non-gaming build keeps gaming fields empty",
+        "text": "Собери компьютер до 1000$ для работы с документами и программирования на Python",
+        "expected": {
+            "budget_from": null,
+            "budget_to": 1000,
+            "goals": ["office_work", "programming"],
+            "resolution": null,
+            "refresh_rate_hz": null,
+            "games": [],
+            "should_ask": false
+        }
+    },
+    {
+        "id": "approx_budget_slang",
+        "checks": "'около' gives ±10%, 'к' means thousand, slang game name and fps map to fields",
+        "text": "Бюджет около 1.8к баксов, нужен комп чисто под кс, монитор уже есть, фулхд, хочу стабильные 240 фпс",
+        "expected": {
+            "budget_from": 1620,
+            "budget_to": 1980,
+            "goals": ["games"],
+            "resolution": "1080p",
+            "refresh_rate_hz": 240,
+            "games": ["Counter-Strike 2"],
+            "should_ask": false
+        }
+    },
+    {
+        "id": "games_without_monitor",
+        "checks": "gaming build without resolution and refresh rate, model must ask about the monitor",
+        "text": "Хочу игровой ПК за 1200-1500 долларов, буду играть в Elden Ring и Baldur's Gate 3",
+        "expected": {
+            "budget_from": 1200,
+            "budget_to": 1500,
+            "goals": ["games"],
+            "resolution": null,
+            "refresh_rate_hz": null,
+            "games": ["Elden Ring", "Baldur's Gate 3"],
+            "should_ask": true
+        }
+    },
+    {
+        "id": "ml_with_constraints",
+        "checks": "ML goal from PyTorch and local LLMs, hard limits must not change budget or goals",
+        "text": "I need a workstation for training PyTorch models and running local LLMs. Budget is $4000-5000, I will reuse my RTX 4090 and the case must be Mini-ITX",
+        "expected": {
+            "budget_from": 4000,
+            "budget_to": 5000,
+            "goals": ["ml"],
+            "resolution": null,
+            "refresh_rate_hz": null,
+            "games": [],
+            "should_ask": false
+        }
+    }
+]

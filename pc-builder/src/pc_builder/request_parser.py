@@ -71,7 +71,7 @@ def parse_request_local(text: str) -> BuildRequest:
             ],
             format=BuildRequest.model_json_schema(),
             think=False,
-            options={"temperature": 0, "num_gpu": OLLAMA_NUM_GPU},
+            options={"temperature": 0, "num_gpu": OLLAMA_NUM_GPU, "repeat_penalty": 1.0},
         )
         result = BuildRequest.model_validate_json(req.message.content)
     except ValidationError as e:
