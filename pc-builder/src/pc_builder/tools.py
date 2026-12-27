@@ -1,5 +1,10 @@
+import httpx
+
 from pc_builder.models import Component
 from pc_builder.validator import Catalog, MODELS
+
+FRANKFURTER_API_BASE_URL = "https://api.frankfurter.dev" 
+FRANKFURTER_API_TIMEOUT = 5
 
 def search_parts(catalog: Catalog, category: str, max_price: int = None) -> list[Component]:
     if category not in MODELS:
@@ -51,6 +56,42 @@ def check_compatibility(catalog: Catalog, cpu_id: str, motherboard_id: str, ram_
         "problems": problems,
         "total_price": total_price
     }
+
+def convert_currency(amount: float, from_currency: str, to_currency: str) -> dict:
+    if amount <= 0:
+        raise ValueError(f"amount must be more than 0. now: {amount}")
+    if len(from_currency) != 3 or len(to_currency) != 3:
+        raise ValueError(f"currency code length must be 3 symbols. from_currency length: {len(from_currency)}, to_currency length: {len(to_currency)}")
+    from_currency = from_currency.upper()
+    to_currency = to_currency.upper()
+    if from_currency == to_currency:
+        return {"amount": amount, "from_currency": from_currency, "to_currency": to_currency, "rate": 1, "converted": amount}
+
+    rate = fetch_rate(from_currency, to_currency)
+    converted = round(amount * rate, 2)
+
+    return {
+        "amount": amount,
+        "from_currency": from_currency,
+        "to_currency": to_currency,
+        "rate": rate,
+        "converted": converted
+    }
+
+
+
+
+def fetch_rate(from_currency: str, to_currency: str) -> float:
+    try:
+        resp = httpx.get(
+            f"{FRANKFURTER_API_BASE_URL}/v2/rate/{from_currency}/{to_currency}",
+            timeout=FRANKFURTER_API_TIMEOUT
+        )
+        resp.raise_for_status()
+    except httpx.HTTPError as e:
+        raise ValueError(f"currency rate service unavailable: {e}") from e
+
+    return resp.json()["rate"]
 
 def find_component_by_id(catalog: Catalog, category: str, id: str) -> Component:
     cat = catalog.components.get(category, [])
