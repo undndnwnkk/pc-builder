@@ -16,7 +16,7 @@ OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "qwen3:8b")
 OLLAMA_NUM_GPU = int(os.getenv("OLLAMA_NUM_GPU", "0"))
 INPUT_PRICE_PER_MTOK = 0.10
 OUTPUT_PRICE_PER_MTOK = 0.50
-SYSTEM_PROMPT = "You process requests for PC builds. Your task is solely to extract data; do not offer advice or make selections. If anything in a user's request is unclear, note it in the missing_info field—do not invent any details"
+PARSER_SYSTEM_PROMPT = "You process requests for PC builds. Your task is solely to extract data; do not offer advice or make selections. If anything in a user's request is unclear, note it in the missing_info field—do not invent any details"
 
 client = Anthropic()
 
@@ -41,7 +41,7 @@ def parse_request(text: str) -> BuildRequest:
         req = client.messages.parse(
             model=CLAUDE_MODEL,
             max_tokens=4000,
-            system=SYSTEM_PROMPT,
+            system=PARSER_SYSTEM_PROMPT,
             messages=[{"role": "user", "content": text}],
             output_format=BuildRequest
         )

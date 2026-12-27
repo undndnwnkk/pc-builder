@@ -108,7 +108,6 @@ def load_catalog(path: Path = DEFAULT_CATALOG_PATH) -> Catalog:
 
     return catalog
 
-
 def main() -> int:
     path = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_CATALOG_PATH
     try:
