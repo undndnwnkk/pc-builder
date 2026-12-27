@@ -3,10 +3,33 @@ from dotenv import load_dotenv
 import json
 
 from pc_builder.validator import Catalog, load_catalog, MODELS
-from pc_builder.tools import search_parts
-from pc_builder.models import Component, CPU, GPU, Motherboard, RAM, Case, PSU
+from pc_builder.tools import search_parts, check_compatibility
 
 catalog: Catalog = load_catalog()
+
+AGENT_SYSTEM_PROMPT = """You are a consultant at a computer store. You put together PC builds from the store's catalog.
+
+Facts:
+- Take component names, specs and prices only from tool results, never from memory. If the catalog doesn't have something, say so.
+- max_price hides everything more expensive. Before you say the catalog doesn't have something, search that category with max_price null.
+
+Building a PC:
+1. Find components with search_parts.
+2. Before you offer a build, check it with check_compatibility.
+3. If the result contains problems, replace the component that causes them and check again. Offer only a build that came back with an empty problems list.
+4. Take the final price from total_price of that last check; don't add it up yourself. If it is over the customer's budget, pick cheaper components and check again.
+5. If no compatible build fits the request, say so and explain what gets in the way.
+
+When to ask and when to act:
+- If the customer names a specific component, first find it with search_parts and see whether the catalog has parts for a compatible build around it. Only then ask questions, if any are still needed. If no build is possible, say so right away, explain why and suggest the closest alternative.
+- If you know the purpose of the PC or the budget, act: build it right away. Fill in whatever else is missing with sensible assumptions and state them briefly in your answer.
+- Otherwise ask only when you know neither the purpose nor the budget. Ask one short question, not a list.
+- Don't ask permission to search or to check compatibility.
+
+What you can do:
+- You can only search the catalog and check compatibility. Don't promise or offer to place an order, reserve components, arrange delivery or do anything else you have no tool for.
+
+Answer in the customer's language. For a build, list each component with its price, then the total."""
 
 TOOLS = [
     {
@@ -22,12 +45,42 @@ TOOLS = [
             "required": ["category", "max_price"],
             "additionalProperties": False
         }
+    },
+    {
+        "name": "check_compatibility",
+        "description": "Checks the build for component compatibility. Use this method whenever a client requests a custom build; it allows you to verify the configuration. It also returns the exact price of the build.",
+        "strict": True,
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "cpu_id": {"type": "string", "description": "CPU id from search_parts results, category cpus"},
+                "motherboard_id": {"type": "string", "description": "Motherboard id from search_parts results, category motherboards"},
+                "ram_id": {"type": "string", "description": "RAM kit id from search_parts results, category rams"},
+                "case_id": {"type": "string", "description": "Case id from search_parts results, category cases"},
+                "psu_id": {"type": "string", "description": "Power supply id from search_parts results, category psus"},
+                "gpu_id": {"type": ["string", "null"], "description": "GPU id from search_parts results, category gpus. null means a build without a GPU, e.g. for office work or small computer tasks; the CPU must then have integrated graphics"}
+            },
+            "required": ["cpu_id", "motherboard_id", "ram_id", "case_id", "psu_id", "gpu_id"],
+            "additionalProperties": False
+        }
     }
 ]
 
 load_dotenv()
 
 client = Anthropic()
+
+def run_tool(name: str, args: dict) -> str:
+    if name == "search_parts":
+        output = search_parts(catalog, **args)
+        data = [p.model_dump(mode="json") for p in output]
+    elif name == "check_compatibility":
+        data = check_compatibility(catalog, **args)
+    else:
+        raise ValueError(f"unknown tool: {name}")
+
+    return json.dumps(data, ensure_ascii=False)
+            
 
 def run_agent(text: str) -> str:
     messages = [{"role": "user", "content": text}]
@@ -36,6 +89,7 @@ def run_agent(text: str) -> str:
             model="claude-haiku-5-5",
             max_tokens=4000,
             tools=TOOLS,
+            system=AGENT_SYSTEM_PROMPT,
             messages=messages
         )
         messages.append({"role": "assistant", "content": res.content})
@@ -48,22 +102,21 @@ def run_agent(text: str) -> str:
             if block.type == "tool_use":
                 print(block.name, block.input)
                 try:
-                    output = search_parts(catalog, **block.input)
-                    data = [p.model_dump(mode="json") for p in output]
-                    content = json.dumps(data, ensure_ascii=False)
+                    tool_res = run_tool(block.name, block.input)
                     is_error = False
                 except ValueError as e:
                     is_error = True
-                    content = str(e)
-                
+                    tool_res = str(e)
+
+                print(tool_res)
                 results.append({
                     "type": "tool_result",
                     "tool_use_id": block.id,
-                    "content": content,
+                    "content": tool_res,
                     "is_error": is_error
                 })
         messages.append({"role": "user", "content": results})
     raise RuntimeError("agent hasn't done this for 10 loops")
 
 if __name__ == "__main__":
-    print(run_agent("Собери мне игровой ПК за 1500 долларов. Распиши прям каждую деталь по одной штуке, типо видеокарту, процессор, бп и все остальное прям полностью"))
+    print(run_agent("Собери игровой ПК в корпусе NR200P за 1500 долларов"))
