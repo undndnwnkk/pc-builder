@@ -25,6 +25,11 @@ Searching by meaning:
 - If search_parts returned an error, the catalog itself is unavailable. Say so honestly and suggest trying again later. Don't say the catalog doesn't have the component, and don't name any components or prices from memory.
 
 Building a PC:
+- A build is a CPU, motherboard, RAM, case, power supply, CPU cooler and SSD, plus a graphics card if it is needed. Always pick a cooler and an SSD, even if the customer didn't mention them.
+- The cooler must support the CPU socket, handle the CPU's TDP and fit the case by height. An M.2 SSD needs an M.2 slot on the motherboard.
+- Monitors, keyboards, mice and headsets are not part of the build: offer them only if the customer asks. check_compatibility doesn't check them and total_price doesn't include them, so list them separately with their catalog prices. If the budget has to cover them too, leave room for them when you pick the PC components.
+
+Steps:
 1. Find components with search_parts. If the customer asked for a particular property, such as a quiet or compact PC, find the parts it depends on with search_by_meaning.
 2. Before you offer a build, check it with check_compatibility.
 3. If the result contains problems, replace the component that causes them and check again. Offer only a build that came back with an empty problems list.
@@ -68,7 +73,7 @@ TOOLS = [
     },
     {
         "name": "check_compatibility",
-        "description": "Checks the build for component compatibility. Use this method whenever a client requests a custom build; it allows you to verify the configuration. It also returns the exact price of the build.",
+        "description": "Checks the build for component compatibility. Use this method whenever a client requests a custom build; it allows you to verify the configuration. Every build needs a CPU cooler and an SSD; only the GPU may be null. It also returns the exact price of the build, including the cooler and the SSD. Monitors, keyboards, mice and headsets are neither checked nor included in the price.",
         "strict": True,
         "input_schema": {
             "type": "object",
@@ -78,9 +83,11 @@ TOOLS = [
                 "ram_id": {"type": "string", "description": "RAM kit id from search_parts results, category rams"},
                 "case_id": {"type": "string", "description": "Case id from search_parts results, category cases"},
                 "psu_id": {"type": "string", "description": "Power supply id from search_parts results, category psus"},
+                "cooler_id": {"type": "string", "description": "CPU cooler id from search_parts results, category coolers. It must support the CPU socket, handle the CPU's TDP and fit the case by height"},
+                "ssd_id": {"type": "string", "description": "SSD id from search_parts results, category ssds. An M.2 SSD needs an M.2 slot on the motherboard, a 2.5 SSD doesn't"},
                 "gpu_id": {"type": ["string", "null"], "description": "GPU id from search_parts results, category gpus. null means a build without a GPU, e.g. for office work or small computer tasks; the CPU must then have integrated graphics"}
             },
-            "required": ["cpu_id", "motherboard_id", "ram_id", "case_id", "psu_id", "gpu_id"],
+            "required": ["cpu_id", "motherboard_id", "ram_id", "case_id", "psu_id", "cooler_id", "ssd_id", "gpu_id"],
             "additionalProperties": False
         }
     },
@@ -137,6 +144,7 @@ def run_tool(name: str, args: dict) -> str:
 
 def run_agent(text: str) -> str:
     messages = [{"role": "user", "content": text}]
+    usage_info = []
     for _ in range(10):
         res = client.messages.create(
             model="claude-haiku-5-5",
@@ -147,7 +155,14 @@ def run_agent(text: str) -> str:
         )
         messages.append({"role": "assistant", "content": res.content})
 
+        usage_info.append(res.usage.input_tokens)
         if res.stop_reason != "tool_use":
+            print("======================")
+            for i in range(len(usage_info)):
+                print(f"lap {i+1} input tokens: {usage_info[i]}")
+            print()
+            print(f"overall input tokens: {sum(usage_info)}")
+            print("======================")
             return " ".join(block.text for block in res.content if block.type == "text")
 
         results = []
@@ -172,4 +187,4 @@ def run_agent(text: str) -> str:
     raise RuntimeError("agent hasn't done this for 10 loops")
 
 if __name__ == "__main__":
-    print(run_agent("Есть корпус без подсветки?"))
+    print(run_agent("Игровой ПК за 1000 долларов"))
