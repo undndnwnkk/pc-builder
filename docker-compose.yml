@@ -3,8 +3,8 @@ services:
     image: pgvector/pgvector:pg17
     environment:
       POSTGRES_USER: ${VECTOR_USER:-postgres}
-      POSTGRES_PASSWORD: ${VECTOR_NAME:-postgres}
-      POSTGRES_DB: ${VECTOR_PASSWORD:-postgres}
+      POSTGRES_PASSWORD: ${VECTOR_PASSWORD:-postgres}
+      POSTGRES_DB: ${VECTOR_DB:-postgres}
     ports:
       - "5432:5432"
     volumes:

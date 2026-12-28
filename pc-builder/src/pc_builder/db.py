@@ -1,3 +1,4 @@
+import ollama
 import psycopg
 from psycopg.rows import dict_row
 import os
@@ -16,12 +17,16 @@ def search_by_meaning(query: str, category: str | None = None, max_price: int | 
     ORDER BY distance
     LIMIT 3
     """
+    try:
+        vector = embed([query])[0]
+    except (ConnectionError, ollama.ResponseError) as e:
+        raise ValueError("search is temporarily unavailable") from e
 
-    vector = embed([query])[0]
-
-    with psycopg.connect(os.environ["VECTOR_URL"], row_factory=dict_row) as conn:
-        rows = conn.execute(SQL, (str(vector), category, category, max_price, max_price)).fetchall()
-
+    try: 
+        with psycopg.connect(os.environ["VECTOR_URL"], row_factory=dict_row) as conn:
+            rows = conn.execute(SQL, (str(vector), category, category, max_price, max_price)).fetchall()
+    except psycopg.Error as e:
+        raise ValueError("search is temporarily unavailable") from e
     return rows
 
 if __name__ == "__main__":

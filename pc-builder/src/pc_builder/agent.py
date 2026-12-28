@@ -4,6 +4,7 @@ import json
 
 from pc_builder.validator import Catalog, load_catalog, MODELS
 from pc_builder.tools import search_parts, check_compatibility, convert_currency
+from pc_builder.db import search_by_meaning
 
 catalog: Catalog = load_catalog()
 
@@ -13,12 +14,20 @@ Facts:
 - Take component names, specs and prices only from tool results, never from memory. If the catalog doesn't have something, say so.
 - max_price hides everything more expensive. Before you say the catalog doesn't have something, search that category with max_price null.
 
+Searching by meaning:
+- search_by_meaning always returns the nearest components, even when nothing in the catalog fits. A result is a candidate, not a match.
+- Read the description and specs of each result and drop the ones that don't have what the customer asked for. A small distance alone doesn't prove a match.
+- If nothing is left, say honestly that the catalog doesn't have it. You may suggest the closest alternative, but say how it differs from the request.
+- If the search returned an error, use search_parts and read the descriptions yourself.
+
 Building a PC:
-1. Find components with search_parts.
+1. Find components with search_parts. If the customer asked for a particular property, such as a quiet or compact PC, find the parts it depends on with search_by_meaning.
 2. Before you offer a build, check it with check_compatibility.
 3. If the result contains problems, replace the component that causes them and check again. Offer only a build that came back with an empty problems list.
 4. Take the final price from total_price of that last check; don't add it up yourself. If it is over the customer's budget, pick cheaper components and check again.
-5. If no compatible build fits the request, say so and explain what gets in the way.
+5. Before you write the answer, decide whether you will mention any replacement, upgrade or cheaper option, including ones over the budget. For each one, first call check_compatibility for the full build with that change. If the check finds problems, change whatever else is needed and check again. In the answer, name everything that has to change together and take the new price from that check.
+6. If you haven't checked an option, it must not appear in the answer at all, not even with a note that it is unchecked or an approximate price. An answer with no alternatives is fine.
+7. If no compatible build fits the request, say so and explain what gets in the way.
 
 Currency:
 - Catalog prices, max_price and total_price are in USD.
@@ -41,7 +50,7 @@ Answer in the customer's language. For a build, list each component with its pri
 TOOLS = [
     {
         "name": "search_parts",
-        "description": "Searches for components in a specific category with a given maximum price. Call this when a client want some component search. An empty list indicates that no results were found.",
+        "description": "Returns all components of one category up to a given maximum price, cheapest first. Call this when you need the full list for a category, e.g. to pick parts for a build or to check what the catalog has within a budget. If the customer described a property or a use (quiet, compact, for neural networks), use search_by_meaning instead. An empty list indicates that no results were found.",
         "strict": True,
         "input_schema": {
             "type": "object",
@@ -85,6 +94,21 @@ TOOLS = [
             "required": ["amount", "from_currency", "to_currency"],
             "additionalProperties": False
         }
+    },
+    {
+        "name": "search_by_meaning",
+        "description": "Searches the catalog by the meaning of a free-text query, comparing it with component descriptions. Call this when the customer describes a property or a use rather than a category and a price: quiet, compact, no backlight, for neural networks. To get every component of a category up to a price, use search_parts instead. Returns at most 3 components, closest first, with description, specs and distance. Distance shows how far the description is from the query: the smaller it is, the closer the match. It always returns the nearest components, even when none of them really fit, so read the descriptions before you offer anything. An empty list means there is nothing in that category within max_price. An error means the search is unavailable.",
+        "strict": True,
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "query": {"type": "string", "description": "What to look for, in free text: the property or use the customer described, e.g. quiet case for a living room. Write it in English whatever language the customer uses: the descriptions are in English and match better. Put the category and the price limit in their own fields, not here"},
+                "category": {"anyOf": [{"type": "string", "enum": list(MODELS)}, {"type": "null"}], "description": "Category to search in, null means all categories. Set it whenever you know which kind of component is needed"},
+                "max_price": {"type": ["integer", "null"], "description": "Max price in USD, a whole number, null means no constraints"}
+            },
+            "required": ["query", "category", "max_price"],
+            "additionalProperties": False
+        }
     }
 ]
 
@@ -93,15 +117,18 @@ load_dotenv()
 client = Anthropic()
 
 def run_tool(name: str, args: dict) -> str:
-    if name == "search_parts":
-        output = search_parts(catalog, **args)
-        data = [p.model_dump(mode="json") for p in output]
-    elif name == "check_compatibility":
-        data = check_compatibility(catalog, **args)
-    elif name == "convert_currency":
-        data = convert_currency(**args)
-    else:
-        raise ValueError(f"unknown tool: {name}")
+    match name:
+        case "search_parts":
+            output = search_parts(catalog, **args)
+            data = [p.model_dump(mode="json") for p in output]
+        case "check_compatibility":
+            data = check_compatibility(catalog, **args)
+        case "convert_currency":
+            data = convert_currency(**args)
+        case "search_by_meaning":
+            data = search_by_meaning(**args)
+        case _:
+            raise ValueError(f"unknown tool: {name}")
 
     return json.dumps(data, ensure_ascii=False)
             
@@ -143,4 +170,4 @@ def run_agent(text: str) -> str:
     raise RuntimeError("agent hasn't done this for 10 loops")
 
 if __name__ == "__main__":
-    print(run_agent("Собери игровой ПК за 150000 рублей"))
+    print(run_agent("Есть корпус без подсветки?"))
