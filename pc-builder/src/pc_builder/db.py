@@ -15,10 +15,10 @@ class PostgresRepo(PartsRepo):
     def __init__(self, url: str):
         self._url = url
 
-    def find(self, category: str, max_price: int | None, order: str, limit: int) -> list[Component]:
+    def find(self, category: str, max_price: int | None, order: str, limit: int) -> tuple[list[Component], int]:
         sort_order = "ASC" if order == "cheap" else "DESC"
         SQL = f"""
-        SELECT id, category, name, price, description, specs
+        SELECT id, category, name, price, description, specs, count(*) OVER () AS total
         FROM components
         WHERE category = %s::text
         AND (%s::int IS NULL OR price <= %s::int)
@@ -32,7 +32,8 @@ class PostgresRepo(PartsRepo):
         except psycopg.Error as e:
             raise ValueError("search is temporarily unavailable") from e
 
-        return [self._to_component(category, row) for row in rows]
+        total = rows[0]["total"] if rows else 0
+        return [self._to_component(category, row) for row in rows], total
 
     def get(self, category: str, id: str) -> Component:
         SQL = """
@@ -85,4 +86,4 @@ def search_by_meaning(query: str, category: str | None = None, max_price: int | 
 
 if __name__ == "__main__":
     rep = PostgresRepo(os.environ["VECTOR_URL"])
-    print(rep.find("psus", 500))
+    print(rep.find("psus", 500, "cheap", 8))

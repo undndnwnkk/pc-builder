@@ -29,3 +29,12 @@ def test_search_parts_invalid_category() -> None:
 
 def test_search_parts_empty_category() -> None:
     assert search_parts(_create_catalog(100, 200), "cpus", 500)["items"] == []
+
+def test_search_parts_limit() -> None:
+    result = search_parts(_create_catalog(500, 100, 300, 200, 400), "psus", limit=2)
+    assert [c.price for c in result["items"]] == [100, 200]
+    assert result["total"] == 5, "total must count all matches, not only returned ones"
+
+def test_search_parts_first_expensive() -> None:
+    result = search_parts(_create_catalog(200, 501, 399), "psus", 600, order="expensive")
+    assert [c.price for c in result["items"]] == [501, 399, 200]

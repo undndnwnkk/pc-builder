@@ -11,10 +11,10 @@ def search_parts(repository: PartsRepo, category: str, max_price: int | None = N
     if category not in MODELS:
         raise ValueError(f"unknown category {category}. available: {" ".join(MODELS)}")
     
-    res = repository.find(category, max_price, order, limit)
+    items, total = repository.find(category, max_price, order, limit)
     return {
-        "total": res[1],
-        "items": res[0]
+        "total": total,
+        "items": items
     }
 
 def check_compatibility(repository: PartsRepo, cpu_id: str, motherboard_id: str, ram_id: str, case_id: str, psu_id: str, cooler_id: str, ssd_id: str, gpu_id: str | None = None) -> dict:

@@ -18,7 +18,7 @@ class InMemoryRepo(PartsRepo):
         res = [p for p in comps if max_price is None or p.price <= max_price]
         total = len(res)
         res = sorted(res, key=lambda x: x.price, reverse=False if order == "cheap" else True)
-        return res, total
+        return res[:limit], total
 
     def get(self, category: str, id: str) -> Component:
         cat = self._catalog.components.get(category, [])

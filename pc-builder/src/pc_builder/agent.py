@@ -59,15 +59,16 @@ Answer in the customer's language. For a build, list each component with its pri
 TOOLS = [
     {
         "name": "search_parts",
-        "description": "Returns all components of one category up to a given maximum price, cheapest first. Call this when you need the full list for a category, e.g. to pick parts for a build or to check what the catalog has within a budget. If the customer described a property or a use (quiet, compact, for neural networks), use search_by_meaning instead. An empty list indicates that no results were found.",
+        "description": "Returns components of one category up to a given maximum price, sorted by price. Call this to pick parts for a build or to check what the catalog has within a budget. The answer has two fields: items, at most 8 components, and total, how many components match in the whole catalog. If total is greater than the number of items, you see only part of the list: change order to see the other end of the price range, or change max_price to see the middle. Don't conclude that the catalog has nothing better or cheaper from a partial list. If the customer described a property or a use (quiet, compact, for neural networks), use search_by_meaning instead. Empty items with total 0 mean that no results were found.",
         "strict": True,
         "input_schema": {
             "type": "object",
             "properties": {
                 "category": {"type": "string", "enum": list(MODELS)},
-                "max_price": {"type": ["integer", "null"], "description": "Max price in USD, null means no constraints"}
+                "max_price": {"type": ["integer", "null"], "description": "Max price in USD, null means no constraints"},
+                "order": {"type": "string", "enum": ["cheap", "expensive"], "description": "Which end of the price range to show first. cheap: from the cheapest up, for a tight budget. expensive: from the most expensive within max_price down, for a large budget or when you need the strongest parts"}
             },
-            "required": ["category", "max_price"],
+            "required": ["category", "max_price", "order"],
             "additionalProperties": False
         }
     },
@@ -108,7 +109,7 @@ TOOLS = [
     },
     {
         "name": "search_by_meaning",
-        "description": "Searches the catalog by the meaning of a free-text query, comparing it with component descriptions. Call this when the customer describes a property or a use rather than a category and a price: quiet, compact, no backlight, for neural networks. To get every component of a category up to a price, use search_parts instead. Returns at most 3 components, closest first, with description, specs and distance. Distance shows how far the description is from the query: the smaller it is, the closer the match. It always returns the nearest components, even when none of them really fit, so read the descriptions before you offer anything. An empty list means there is nothing in that category within max_price. An error means the search is unavailable.",
+        "description": "Searches the catalog by the meaning of a free-text query, comparing it with component descriptions. Call this when the customer describes a property or a use rather than a category and a price: quiet, compact, no backlight, for neural networks. To browse a category by price, use search_parts instead. Returns at most 3 components, closest first, with description, specs and distance. Distance shows how far the description is from the query: the smaller it is, the closer the match. It always returns the nearest components, even when none of them really fit, so read the descriptions before you offer anything. An empty list means there is nothing in that category within max_price. An error means the search is unavailable.",
         "strict": True,
         "input_schema": {
             "type": "object",
