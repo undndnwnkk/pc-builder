@@ -6,7 +6,21 @@ from typing import Any, NamedTuple
 
 from pydantic import ValidationError
 
-from pc_builder.models import CPU, GPU, PSU, RAM, Case, Component, Motherboard
+from pc_builder.models import (
+    CPU,
+    GPU,
+    PSU,
+    RAM,
+    SSD,
+    Case,
+    Component,
+    Cooler,
+    Headset,
+    Keyboard,
+    Monitor,
+    Motherboard,
+    Mouse,
+)
 
 DEFAULT_CATALOG_PATH = Path(__file__).resolve().parents[2] / "data" / "catalog.json"
 
@@ -17,6 +31,12 @@ MODELS: dict[str, type[Component]] = {
     "gpus": GPU,
     "psus": PSU,
     "cases": Case,
+    "coolers": Cooler,
+    "ssds": SSD,
+    "monitors": Monitor,
+    "keyboards": Keyboard,
+    "mice": Mouse,
+    "headsets": Headset,
 }
 
 

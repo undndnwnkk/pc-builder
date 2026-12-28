@@ -1,0 +1,181 @@
+[
+    {
+        "id": "quiet_case",
+        "query_ru": "тихий корпус для спальни",
+        "query_en": "quiet case for a bedroom",
+        "category": "cases",
+        "max_price": null,
+        "expected": [
+            "case-pop-silent",
+            "case-pop-mini-silent",
+            "case-pure-base-500",
+            "case-define-7"
+        ]
+    },
+    {
+        "id": "low_profile_cooler",
+        "query_ru": "низкий кулер для тонкого корпуса",
+        "query_en": "low cooler for a thin case",
+        "category": "coolers",
+        "max_price": null,
+        "expected": [
+            "cooler-pure-rock-lp",
+            "cooler-an600",
+            "cooler-shadow-rock-lp"
+        ]
+    },
+    {
+        "id": "video_editing_ssd",
+        "query_ru": "накопитель для монтажа видео",
+        "query_en": "drive for video editing",
+        "category": "ssds",
+        "max_price": null,
+        "expected": [
+            "ssd-kc3000-2tb",
+            "ssd-990-pro-2tb",
+            "ssd-t705-2tb"
+        ]
+    },
+    {
+        "id": "office_cpu",
+        "query_ru": "процессор для офисного компьютера",
+        "query_en": "processor for an office computer",
+        "category": "cpus",
+        "max_price": null,
+        "expected": [
+            "cpu-12100",
+            "cpu-5600g",
+            "cpu-10400"
+        ]
+    },
+    {
+        "id": "silent_clicks_mouse",
+        "query_ru": "мышка для работы, чтобы не щёлкала на весь офис",
+        "query_en": "work mouse that doesn't click loudly in the office",
+        "category": "mice",
+        "max_price": null,
+        "expected": [
+            "mouse-mx-anywhere-3s",
+            "mouse-mx-master-3s"
+        ]
+    },
+    {
+        "id": "esports_monitor",
+        "query_ru": "монитор для киберспорта",
+        "query_en": "monitor for esports",
+        "category": "monitors",
+        "max_price": null,
+        "expected": [
+            "monitor-xl2546k",
+            "monitor-aw2725df",
+            "monitor-c27g2z"
+        ]
+    },
+    {
+        "id": "work_calls_headset",
+        "query_ru": "гарнитура для рабочих созвонов",
+        "query_en": "headset for work calls",
+        "category": "headsets",
+        "max_price": null,
+        "expected": [
+            "headset-h390",
+            "headset-zone-vibe-100",
+            "headset-evolve2-65-flex"
+        ]
+    },
+    {
+        "id": "large_ai_models_gpu",
+        "query_ru": "видеокарта для больших нейросетей",
+        "query_en": "graphics card for large neural networks",
+        "category": "gpus",
+        "max_price": null,
+        "expected": [
+            "gpu-rtx4090-strix",
+            "gpu-rtx5090-fe"
+        ]
+    },
+    {
+        "id": "any_streaming",
+        "query_ru": "что-нибудь для стримов",
+        "query_en": "something for streaming",
+        "category": null,
+        "max_price": null,
+        "expected": [
+            "headset-hs80-rgb-wireless",
+            "gpu-arc-b580",
+            "cpu-13600k",
+            "cpu-5700x",
+            "ram-fury-ddr5-6000-32"
+        ]
+    },
+    {
+        "id": "any_wood",
+        "query_ru": "что-нибудь с отделкой из дерева",
+        "query_en": "something with a wooden finish",
+        "category": null,
+        "max_price": null,
+        "expected": [
+            "case-north",
+            "case-terra"
+        ]
+    },
+    {
+        "id": "any_business_trip",
+        "query_ru": "что-нибудь, что удобно брать в командировки",
+        "query_en": "something handy to take on business trips",
+        "category": null,
+        "max_price": null,
+        "expected": [
+            "headset-evolve2-65-flex",
+            "mouse-mx-anywhere-3s",
+            "keyboard-k380"
+        ]
+    },
+    {
+        "id": "price_tiny_case",
+        "query_ru": "очень маленький корпус для игрового ПК",
+        "query_en": "very small case for a gaming PC",
+        "category": "cases",
+        "max_price": 130,
+        "expected": [
+            "case-nr200p",
+            "case-ridge"
+        ]
+    },
+    {
+        "id": "price_anc_headset",
+        "query_ru": "наушники с активным шумоподавлением",
+        "query_en": "headphones with active noise cancelling",
+        "category": "headsets",
+        "max_price": 300,
+        "expected": [
+            "headset-inzone-h9",
+            "headset-evolve2-65-flex"
+        ]
+    },
+    {
+        "id": "no_backlight_keyboard",
+        "query_ru": "клавиатура без подсветки",
+        "query_en": "keyboard without backlight",
+        "category": "keyboards",
+        "max_price": null,
+        "expected": [
+            "keyboard-k120",
+            "keyboard-k270",
+            "keyboard-k380",
+            "keyboard-cherry-stream",
+            "keyboard-das-4-professional"
+        ]
+    },
+    {
+        "id": "no_rgb_light_mouse",
+        "query_ru": "лёгкая игровая мышь без подсветки",
+        "query_en": "lightweight gaming mouse without lighting",
+        "category": "mice",
+        "max_price": null,
+        "expected": [
+            "mouse-deathadder-v3",
+            "mouse-g-pro-x-superlight-2"
+        ]
+    }
+]

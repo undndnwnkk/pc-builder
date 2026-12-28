@@ -4,6 +4,7 @@
       "id": "cpu-7800x3d",
       "name": "AMD Ryzen 7 7800X3D",
       "price": 399,
+      "description": "Eight-core gaming processor with a large 3D V-Cache that delivers very high frame rates in games. It is energy-efficient for its class and easy to cool, a top pick for a high-end gaming PC.",
       "socket": "AM5",
       "memory_types": [
         "DDR5"
@@ -18,6 +19,7 @@
       "id": "cpu-13600k",
       "name": "Intel Core i5-13600K",
       "price": 249,
+      "description": "Versatile 14-core processor with an unlocked multiplier for gaming, streaming, and content creation. It handles heavy multitasking well, but needs a good cooler under full load.",
       "socket": "LGA1700",
       "memory_types": [
         "DDR4",
@@ -33,6 +35,7 @@
       "id": "cpu-5600x",
       "name": "AMD Ryzen 5 5600X",
       "price": 129,
+      "description": "Affordable six-core processor for everyday gaming at 1080p and 1440p. It runs cool and draws little power, but has no integrated graphics, so it needs a separate graphics card.",
       "socket": "AM4",
       "memory_types": [
         "DDR4"
@@ -42,6 +45,264 @@
       "base_clock_ghz": 3.7,
       "tdp_w": 65,
       "has_integrated_graphics": false
+    },
+    {
+      "id": "cpu-5500",
+      "name": "AMD Ryzen 5 5500",
+      "price": 79,
+      "description": "Entry-level six-core chip that keeps a low-cost AM4 gaming build going. There is no graphics core inside, so pair it with a discrete card.",
+      "socket": "AM4",
+      "memory_types": [
+        "DDR4"
+      ],
+      "cores": 6,
+      "threads": 12,
+      "base_clock_ghz": 3.6,
+      "tdp_w": 65,
+      "has_integrated_graphics": false
+    },
+    {
+      "id": "cpu-5600g",
+      "name": "AMD Ryzen 5 5600G",
+      "price": 129,
+      "description": "Six cores plus built-in Radeon graphics, enough for office tasks, films, and light esports without a separate graphics card. A natural fit for small home PCs.",
+      "socket": "AM4",
+      "memory_types": [
+        "DDR4"
+      ],
+      "cores": 6,
+      "threads": 12,
+      "base_clock_ghz": 3.9,
+      "tdp_w": 65,
+      "has_integrated_graphics": true
+    },
+    {
+      "id": "cpu-5700x",
+      "name": "AMD Ryzen 7 5700X",
+      "price": 149,
+      "description": "Cool-running eight-core processor that gives an older AM4 system room for streaming, code compilation, and modern games. Requires a discrete graphics card.",
+      "socket": "AM4",
+      "memory_types": [
+        "DDR4"
+      ],
+      "cores": 8,
+      "threads": 16,
+      "base_clock_ghz": 3.4,
+      "tdp_w": 65,
+      "has_integrated_graphics": false
+    },
+    {
+      "id": "cpu-5700x3d",
+      "name": "AMD Ryzen 7 5700X3D",
+      "price": 229,
+      "description": "Extra 3D V-Cache makes this one of the strongest gaming upgrades for an existing AM4 motherboard. It has no integrated graphics.",
+      "socket": "AM4",
+      "memory_types": [
+        "DDR4"
+      ],
+      "cores": 8,
+      "threads": 16,
+      "base_clock_ghz": 3.0,
+      "tdp_w": 105,
+      "has_integrated_graphics": false
+    },
+    {
+      "id": "cpu-5950x",
+      "name": "AMD Ryzen 9 5950X",
+      "price": 329,
+      "description": "Sixteen cores for rendering, video encoding, and virtual machines on the mature AM4 platform. Needs a separate graphics card and a capable cooler.",
+      "socket": "AM4",
+      "memory_types": [
+        "DDR4"
+      ],
+      "cores": 16,
+      "threads": 32,
+      "base_clock_ghz": 3.4,
+      "tdp_w": 105,
+      "has_integrated_graphics": false
+    },
+    {
+      "id": "cpu-7600",
+      "name": "AMD Ryzen 5 7600",
+      "price": 189,
+      "description": "Efficient six-core processor that opens the door to the AM5 platform and DDR5 memory. Handles mainstream gaming well and can show a picture without a graphics card.",
+      "socket": "AM5",
+      "memory_types": [
+        "DDR5"
+      ],
+      "cores": 6,
+      "threads": 12,
+      "base_clock_ghz": 3.8,
+      "tdp_w": 65,
+      "has_integrated_graphics": true
+    },
+    {
+      "id": "cpu-8600g",
+      "name": "AMD Ryzen 5 8600G",
+      "price": 179,
+      "description": "Its Radeon 760M graphics are strong enough for 1080p esports, which makes it ideal for a compact PC with no graphics card. Fast DDR5 memory noticeably helps its frame rates.",
+      "socket": "AM5",
+      "memory_types": [
+        "DDR5"
+      ],
+      "cores": 6,
+      "threads": 12,
+      "base_clock_ghz": 4.3,
+      "tdp_w": 65,
+      "has_integrated_graphics": true
+    },
+    {
+      "id": "cpu-9700x",
+      "name": "AMD Ryzen 7 9700X",
+      "price": 299,
+      "description": "Modern Zen 5 eight-core that balances gaming, development, and creative work. Modest power consumption lets even a mid-size air cooler stay quiet.",
+      "socket": "AM5",
+      "memory_types": [
+        "DDR5"
+      ],
+      "cores": 8,
+      "threads": 16,
+      "base_clock_ghz": 3.8,
+      "tdp_w": 65,
+      "has_integrated_graphics": true
+    },
+    {
+      "id": "cpu-9800x3d",
+      "name": "AMD Ryzen 7 9800X3D",
+      "price": 469,
+      "description": "Top-tier gaming processor with second-generation 3D V-Cache, aimed at high-refresh monitors and flagship graphics cards. Unlike earlier X3D chips it is fully unlocked for overclocking.",
+      "socket": "AM5",
+      "memory_types": [
+        "DDR5"
+      ],
+      "cores": 8,
+      "threads": 16,
+      "base_clock_ghz": 4.7,
+      "tdp_w": 120,
+      "has_integrated_graphics": true
+    },
+    {
+      "id": "cpu-9950x",
+      "name": "AMD Ryzen 9 9950X",
+      "price": 549,
+      "description": "Workstation-class power for a desktop socket: sixteen Zen 5 cores chew through 3D rendering, compiling, and heavy video projects. Plan for serious cooling.",
+      "socket": "AM5",
+      "memory_types": [
+        "DDR5"
+      ],
+      "cores": 16,
+      "threads": 32,
+      "base_clock_ghz": 4.3,
+      "tdp_w": 170,
+      "has_integrated_graphics": true
+    },
+    {
+      "id": "cpu-12100",
+      "name": "Intel Core i3-12100",
+      "price": 109,
+      "description": "Four fast cores with integrated graphics for office PCs, schoolwork, and web browsing. Simple to cool and compatible with both DDR4 and DDR5 boards.",
+      "socket": "LGA1700",
+      "memory_types": [
+        "DDR4",
+        "DDR5"
+      ],
+      "cores": 4,
+      "threads": 8,
+      "base_clock_ghz": 3.3,
+      "tdp_w": 60,
+      "has_integrated_graphics": true
+    },
+    {
+      "id": "cpu-12400f",
+      "name": "Intel Core i5-12400F",
+      "price": 109,
+      "description": "Popular six-core choice for value gaming PCs. The F suffix means no integrated graphics, so a graphics card is mandatory.",
+      "socket": "LGA1700",
+      "memory_types": [
+        "DDR4",
+        "DDR5"
+      ],
+      "cores": 6,
+      "threads": 12,
+      "base_clock_ghz": 2.5,
+      "tdp_w": 65,
+      "has_integrated_graphics": false
+    },
+    {
+      "id": "cpu-14700k",
+      "name": "Intel Core i7-14700K",
+      "price": 329,
+      "description": "Twenty hybrid cores deliver excellent performance in both games and demanding creative software. It runs hot in long renders and deserves a high-end cooler.",
+      "socket": "LGA1700",
+      "memory_types": [
+        "DDR4",
+        "DDR5"
+      ],
+      "cores": 20,
+      "threads": 28,
+      "base_clock_ghz": 3.4,
+      "tdp_w": 125,
+      "has_integrated_graphics": true
+    },
+    {
+      "id": "cpu-10400",
+      "name": "Intel Core i5-10400",
+      "price": 99,
+      "description": "Older six-core processor with built-in graphics for affordable LGA1200 systems. Fine for documents, browsing, and undemanding games.",
+      "socket": "LGA1200",
+      "memory_types": [
+        "DDR4"
+      ],
+      "cores": 6,
+      "threads": 12,
+      "base_clock_ghz": 2.9,
+      "tdp_w": 65,
+      "has_integrated_graphics": true
+    },
+    {
+      "id": "cpu-9700k",
+      "name": "Intel Core i7-9700K",
+      "price": 169,
+      "description": "Unlocked eight-core chip without Hyper-Threading, useful as the final upgrade for a 300-series LGA1151 motherboard. Not the best base for a brand-new build.",
+      "socket": "LGA1151",
+      "memory_types": [
+        "DDR4"
+      ],
+      "cores": 8,
+      "threads": 8,
+      "base_clock_ghz": 3.6,
+      "tdp_w": 95,
+      "has_integrated_graphics": true
+    },
+    {
+      "id": "cpu-ultra-5-245k",
+      "name": "Intel Core Ultra 5 245K",
+      "price": 269,
+      "description": "Fourteen-core Arrow Lake processor with an integrated NPU and noticeably lower power use than earlier unlocked Core i5 models. Works only with DDR5.",
+      "socket": "LGA1851",
+      "memory_types": [
+        "DDR5"
+      ],
+      "cores": 14,
+      "threads": 14,
+      "base_clock_ghz": 4.2,
+      "tdp_w": 125,
+      "has_integrated_graphics": true
+    },
+    {
+      "id": "cpu-ultra-7-265k",
+      "name": "Intel Core Ultra 7 265K",
+      "price": 329,
+      "description": "Twenty cores without Hyper-Threading for photo and video editing, programming, and gaming on the LGA1851 platform. Good multi-core efficiency keeps temperatures manageable.",
+      "socket": "LGA1851",
+      "memory_types": [
+        "DDR5"
+      ],
+      "cores": 20,
+      "threads": 20,
+      "base_clock_ghz": 3.9,
+      "tdp_w": 125,
+      "has_integrated_graphics": true
     }
   ],
   "motherboards": [
@@ -49,37 +310,281 @@
       "id": "mb-b650-tomahawk",
       "name": "MSI MAG B650 TOMAHAWK WIFI",
       "price": 199,
+      "description": "Solid full-size motherboard for AMD Ryzen gaming builds, with strong power delivery and large heatsinks. Built-in Wi-Fi and four DDR5 slots leave room for future upgrades.",
       "socket": "AM5",
       "chipset": "B650",
       "form_factor": "ATX",
       "memory_type": "DDR5",
       "ram_slots": 4,
       "max_memory_gb": 192,
-      "max_memory_speed_mhz": 7200
+      "max_memory_speed_mhz": 7200,
+      "m2_slots": 3
     },
     {
       "id": "mb-b760m-ds3h-ddr4",
       "name": "Gigabyte B760M DS3H DDR4",
       "price": 109,
+      "description": "Budget compact motherboard for Intel processors that works with inexpensive DDR4 memory. A practical base for a home, office, or entry-level gaming PC.",
       "socket": "LGA1700",
       "chipset": "B760",
       "form_factor": "Micro-ATX",
       "memory_type": "DDR4",
       "ram_slots": 4,
       "max_memory_gb": 128,
-      "max_memory_speed_mhz": 5333
+      "max_memory_speed_mhz": 5333,
+      "m2_slots": 2
     },
     {
       "id": "mb-z390-a",
       "name": "ASUS PRIME Z390-A",
       "price": 149,
+      "description": "Full-size motherboard for older 8th and 9th generation Intel processors, with overclocking support. Suitable for repairing or upgrading an existing PC rather than for a new build.",
       "socket": "LGA1151",
       "chipset": "Z390",
       "form_factor": "ATX",
       "memory_type": "DDR4",
       "ram_slots": 4,
       "max_memory_gb": 128,
-      "max_memory_speed_mhz": 4266
+      "max_memory_speed_mhz": 4266,
+      "m2_slots": 2
+    },
+    {
+      "id": "mb-b450m-hdv",
+      "name": "ASRock B450M-HDV R4.0",
+      "price": 64,
+      "description": "Bare-essentials AM4 board for office machines and very low-cost gaming builds. Two memory slots and one M.2 slot leave limited space for expansion.",
+      "socket": "AM4",
+      "chipset": "B450",
+      "form_factor": "Micro-ATX",
+      "memory_type": "DDR4",
+      "ram_slots": 2,
+      "max_memory_gb": 64,
+      "max_memory_speed_mhz": 3200,
+      "m2_slots": 1
+    },
+    {
+      "id": "mb-b550-a-pro",
+      "name": "MSI B550-A PRO",
+      "price": 129,
+      "description": "Understated full-size AM4 board with large power-stage heatsinks and PCIe 4.0. Handles eight-core and larger Ryzen 5000 chips without drama.",
+      "socket": "AM4",
+      "chipset": "B550",
+      "form_factor": "ATX",
+      "memory_type": "DDR4",
+      "ram_slots": 4,
+      "max_memory_gb": 128,
+      "max_memory_speed_mhz": 4400,
+      "m2_slots": 2
+    },
+    {
+      "id": "mb-tuf-b550m-plus",
+      "name": "ASUS TUF GAMING B550M-PLUS",
+      "price": 119,
+      "description": "Durable Micro-ATX platform for Ryzen 5000 gaming PCs. Two M.2 slots and four memory slots make later upgrades easy.",
+      "socket": "AM4",
+      "chipset": "B550",
+      "form_factor": "Micro-ATX",
+      "memory_type": "DDR4",
+      "ram_slots": 4,
+      "max_memory_gb": 128,
+      "max_memory_speed_mhz": 4866,
+      "m2_slots": 2
+    },
+    {
+      "id": "mb-b550m-itx-ac",
+      "name": "ASRock B550M-ITX/ac",
+      "price": 129,
+      "description": "Tiny AM4 motherboard with onboard Wi-Fi for small-form-factor Ryzen builds. There is one M.2 slot for an SSD and room for two DDR4 modules.",
+      "socket": "AM4",
+      "chipset": "B550",
+      "form_factor": "Mini-ITX",
+      "memory_type": "DDR4",
+      "ram_slots": 2,
+      "max_memory_gb": 64,
+      "max_memory_speed_mhz": 4733,
+      "m2_slots": 1
+    },
+    {
+      "id": "mb-b650m-hdv-m2",
+      "name": "ASRock B650M-HDV/M.2",
+      "price": 109,
+      "description": "Affordable way onto the AM5 platform, with surprisingly robust power delivery and a Gen5 M.2 slot. Only two DIMM slots, but plenty for a gaming PC.",
+      "socket": "AM5",
+      "chipset": "B650",
+      "form_factor": "Micro-ATX",
+      "memory_type": "DDR5",
+      "ram_slots": 2,
+      "max_memory_gb": 128,
+      "max_memory_speed_mhz": 7200,
+      "m2_slots": 2
+    },
+    {
+      "id": "mb-b650-eagle-ax",
+      "name": "Gigabyte B650 EAGLE AX",
+      "price": 159,
+      "description": "Balanced ATX board for Ryzen 7000 and 9000 systems that need Wi-Fi and three SSDs. A sensible middle ground between entry-level and enthusiast models.",
+      "socket": "AM5",
+      "chipset": "B650",
+      "form_factor": "ATX",
+      "memory_type": "DDR5",
+      "ram_slots": 4,
+      "max_memory_gb": 256,
+      "max_memory_speed_mhz": 8000,
+      "m2_slots": 3
+    },
+    {
+      "id": "mb-a620i-ax",
+      "name": "Gigabyte A620I AX",
+      "price": 129,
+      "description": "Basic Mini-ITX board for a small AM5 PC with onboard Wi-Fi. The A620 chipset does not support processor overclocking, and storage is limited to one M.2 drive.",
+      "socket": "AM5",
+      "chipset": "A620",
+      "form_factor": "Mini-ITX",
+      "memory_type": "DDR5",
+      "ram_slots": 2,
+      "max_memory_gb": 128,
+      "max_memory_speed_mhz": 6400,
+      "m2_slots": 1
+    },
+    {
+      "id": "mb-strix-b650e-i",
+      "name": "ASUS ROG STRIX B650E-I GAMING WIFI",
+      "price": 259,
+      "description": "Premium Mini-ITX motherboard that squeezes a PCIe 5.0 graphics slot, two M.2 slots, and Wi-Fi into a tiny footprint. Built for powerful compact gaming PCs.",
+      "socket": "AM5",
+      "chipset": "B650E",
+      "form_factor": "Mini-ITX",
+      "memory_type": "DDR5",
+      "ram_slots": 2,
+      "max_memory_gb": 96,
+      "max_memory_speed_mhz": 8000,
+      "m2_slots": 2
+    },
+    {
+      "id": "mb-x870-tomahawk",
+      "name": "MSI MAG X870 TOMAHAWK WIFI",
+      "price": 299,
+      "description": "Feature-rich AM5 board with USB4, Wi-Fi 7, and four M.2 slots, two of them Gen5. Comfortable with high-end Ryzen 9 processors.",
+      "socket": "AM5",
+      "chipset": "X870",
+      "form_factor": "ATX",
+      "memory_type": "DDR5",
+      "ram_slots": 4,
+      "max_memory_gb": 256,
+      "max_memory_speed_mhz": 8400,
+      "m2_slots": 4
+    },
+    {
+      "id": "mb-crosshair-x870e-hero",
+      "name": "ASUS ROG CROSSHAIR X870E HERO",
+      "price": 649,
+      "description": "Flagship AM5 motherboard for overclockers and showcase systems, with heavy-duty power stages, RGB lighting, and five M.2 slots.",
+      "socket": "AM5",
+      "chipset": "X870E",
+      "form_factor": "ATX",
+      "memory_type": "DDR5",
+      "ram_slots": 4,
+      "max_memory_gb": 256,
+      "max_memory_speed_mhz": 8600,
+      "m2_slots": 5
+    },
+    {
+      "id": "mb-h610m-h-v2-ddr4",
+      "name": "Gigabyte H610M H V2 DDR4",
+      "price": 69,
+      "description": "Simple LGA1700 board for study and office computers that reuse low-cost DDR4 memory. It has one M.2 slot and no processor overclocking.",
+      "socket": "LGA1700",
+      "chipset": "H610",
+      "form_factor": "Micro-ATX",
+      "memory_type": "DDR4",
+      "ram_slots": 2,
+      "max_memory_gb": 64,
+      "max_memory_speed_mhz": 3200,
+      "m2_slots": 1
+    },
+    {
+      "id": "mb-b760m-itx-d4",
+      "name": "ASRock B760M-ITX/D4 WiFi",
+      "price": 139,
+      "description": "Lets you build a small Intel PC around existing DDR4 modules. Wi-Fi 6E is on board, along with one M.2 slot for a fast SSD.",
+      "socket": "LGA1700",
+      "chipset": "B760",
+      "form_factor": "Mini-ITX",
+      "memory_type": "DDR4",
+      "ram_slots": 2,
+      "max_memory_gb": 64,
+      "max_memory_speed_mhz": 5333,
+      "m2_slots": 1
+    },
+    {
+      "id": "mb-strix-b760-i",
+      "name": "ASUS ROG STRIX B760-I GAMING WIFI",
+      "price": 209,
+      "description": "Mini-ITX gaming board for 12th to 14th generation Intel processors with DDR5, dual M.2, and strong cooling for its size.",
+      "socket": "LGA1700",
+      "chipset": "B760",
+      "form_factor": "Mini-ITX",
+      "memory_type": "DDR5",
+      "ram_slots": 2,
+      "max_memory_gb": 96,
+      "max_memory_speed_mhz": 7600,
+      "m2_slots": 2
+    },
+    {
+      "id": "mb-pro-z790-a-wifi",
+      "name": "MSI PRO Z790-A WIFI",
+      "price": 219,
+      "description": "Clean, business-like ATX board that unlocks overclocking on Intel K-series processors. Four M.2 slots suit creators with large media libraries.",
+      "socket": "LGA1700",
+      "chipset": "Z790",
+      "form_factor": "ATX",
+      "memory_type": "DDR5",
+      "ram_slots": 4,
+      "max_memory_gb": 256,
+      "max_memory_speed_mhz": 7200,
+      "m2_slots": 4
+    },
+    {
+      "id": "mb-b560m-pro-vdh",
+      "name": "MSI B560M PRO-VDH WIFI",
+      "price": 99,
+      "description": "Practical Micro-ATX board for 10th and 11th generation Intel processors. Wi-Fi and four DDR4 slots make it handy for refreshing a home computer.",
+      "socket": "LGA1200",
+      "chipset": "B560",
+      "form_factor": "Micro-ATX",
+      "memory_type": "DDR4",
+      "ram_slots": 4,
+      "max_memory_gb": 128,
+      "max_memory_speed_mhz": 5066,
+      "m2_slots": 2
+    },
+    {
+      "id": "mb-pro-b860m-a-wifi",
+      "name": "MSI PRO B860M-A WIFI",
+      "price": 179,
+      "description": "Mid-range foundation for Core Ultra desktops with Wi-Fi 7 and three M.2 slots, including a Gen5 one. Plain styling fits workstations as well as gaming rigs.",
+      "socket": "LGA1851",
+      "chipset": "B860",
+      "form_factor": "Micro-ATX",
+      "memory_type": "DDR5",
+      "ram_slots": 4,
+      "max_memory_gb": 256,
+      "max_memory_speed_mhz": 8600,
+      "m2_slots": 3
+    },
+    {
+      "id": "mb-z890-aorus-elite",
+      "name": "Gigabyte Z890 AORUS ELITE WIFI7",
+      "price": 289,
+      "description": "Full-size board for unlocked Core Ultra processors, ready for very fast DDR5 and four SSDs. Tool-free latches simplify installing drives and the graphics card.",
+      "socket": "LGA1851",
+      "chipset": "Z890",
+      "form_factor": "ATX",
+      "memory_type": "DDR5",
+      "ram_slots": 4,
+      "max_memory_gb": 256,
+      "max_memory_speed_mhz": 9200,
+      "m2_slots": 4
     }
   ],
   "rams": [
@@ -87,6 +592,7 @@
       "id": "ram-fury-ddr5-6000-32",
       "name": "Kingston FURY Beast DDR5-6000 2x16GB",
       "price": 99,
+      "description": "Fast 32 GB DDR5 memory kit for modern gaming PCs. Enough for demanding games, streaming, and everyday multitasking at a reasonable price.",
       "memory_type": "DDR5",
       "module_capacity_gb": 16,
       "modules": 2,
@@ -96,6 +602,7 @@
       "id": "ram-lpx-ddr4-3200-16",
       "name": "Corsair Vengeance LPX DDR4-3200 2x8GB",
       "price": 39,
+      "description": "Inexpensive 16 GB DDR4 memory kit for budget gaming, study, and office work. The low-profile modules fit under large air coolers, and there is no backlight.",
       "memory_type": "DDR4",
       "module_capacity_gb": 8,
       "modules": 2,
@@ -105,10 +612,161 @@
       "id": "ram-tz5-ddr5-6400-64",
       "name": "G.Skill Trident Z5 RGB DDR5-6400 2x32GB",
       "price": 209,
+      "description": "High-capacity 64 GB DDR5 memory kit for video editing, 3D rendering, virtual machines, and other heavy workloads. Very fast, with bright RGB lighting for a showcase build.",
       "memory_type": "DDR5",
       "module_capacity_gb": 32,
       "modules": 2,
       "speed_mhz": 6400
+    },
+    {
+      "id": "ram-crucial-ddr4-3200-8",
+      "name": "Crucial DDR4-3200 1x8GB",
+      "price": 19,
+      "description": "Single standard module for the simplest office PC or for topping up an older machine. A second identical stick later enables dual-channel mode.",
+      "memory_type": "DDR4",
+      "module_capacity_gb": 8,
+      "modules": 1,
+      "speed_mhz": 3200
+    },
+    {
+      "id": "ram-vengeance-rgb-pro-ddr4-3200-16",
+      "name": "Corsair Vengeance RGB PRO DDR4-3200 2x8GB",
+      "price": 55,
+      "description": "DDR4 pair with bright multi-zone RGB light bars for a colourful gaming build. The tall heat spreaders may collide with large air coolers.",
+      "memory_type": "DDR4",
+      "module_capacity_gb": 8,
+      "modules": 2,
+      "speed_mhz": 3200
+    },
+    {
+      "id": "ram-fury-ddr4-3200-32",
+      "name": "Kingston FURY Beast DDR4-3200 2x16GB",
+      "price": 59,
+      "description": "Dependable 32 GB upgrade for AM4 and older Intel systems. Low heat spreaders and no lighting keep it unobtrusive.",
+      "memory_type": "DDR4",
+      "module_capacity_gb": 16,
+      "modules": 2,
+      "speed_mhz": 3200
+    },
+    {
+      "id": "ram-lpx-ddr4-3600-32",
+      "name": "Corsair Vengeance LPX DDR4-3600 2x16GB",
+      "price": 69,
+      "description": "Runs at 3600 MT/s, a sweet spot for Ryzen 5000 processors. Short modules leave clearance for bulky tower coolers and small cases.",
+      "memory_type": "DDR4",
+      "module_capacity_gb": 16,
+      "modules": 2,
+      "speed_mhz": 3600
+    },
+    {
+      "id": "ram-trident-z-neo-ddr4-3600-32",
+      "name": "G.Skill Trident Z Neo DDR4-3600 2x16GB",
+      "price": 89,
+      "description": "Tuned for AMD Ryzen and finished with a two-tone heatsink and an RGB strip. For AM4 gaming PCs where looks matter as much as speed.",
+      "memory_type": "DDR4",
+      "module_capacity_gb": 16,
+      "modules": 2,
+      "speed_mhz": 3600
+    },
+    {
+      "id": "ram-crucial-pro-ddr4-3200-64",
+      "name": "Crucial Pro DDR4-3200 2x32GB",
+      "price": 109,
+      "description": "Large 64 GB kit that extends the life of a DDR4 workstation. Useful for virtual machines, big photo catalogues, and dozens of browser tabs.",
+      "memory_type": "DDR4",
+      "module_capacity_gb": 32,
+      "modules": 2,
+      "speed_mhz": 3200
+    },
+    {
+      "id": "ram-crucial-ddr5-4800-16",
+      "name": "Crucial DDR5-4800 1x16GB",
+      "price": 45,
+      "description": "One plain DDR5 module at the base JEDEC speed. A starting point for an office PC with space left for expansion.",
+      "memory_type": "DDR5",
+      "module_capacity_gb": 16,
+      "modules": 1,
+      "speed_mhz": 4800
+    },
+    {
+      "id": "ram-fury-ddr5-5200-16",
+      "name": "Kingston FURY Beast DDR5-5200 2x8GB",
+      "price": 59,
+      "description": "Entry dual-channel DDR5 kit for light gaming and study. Capacity is modest, so heavy multitaskers should look at larger sets.",
+      "memory_type": "DDR5",
+      "module_capacity_gb": 8,
+      "modules": 2,
+      "speed_mhz": 5200
+    },
+    {
+      "id": "ram-crucial-pro-ddr5-5600-32",
+      "name": "Crucial Pro DDR5-5600 2x16GB",
+      "price": 84,
+      "description": "Sober black DDR5 modules that work at standard voltage without manual tuning. Suits a reliable home or work computer.",
+      "memory_type": "DDR5",
+      "module_capacity_gb": 16,
+      "modules": 2,
+      "speed_mhz": 5600
+    },
+    {
+      "id": "ram-flare-x5-ddr5-6000-32",
+      "name": "G.Skill Flare X5 DDR5-6000 2x16GB",
+      "price": 99,
+      "description": "AMD EXPO kit at the speed Ryzen 7000 and 9000 processors like best. The slim unlit heatsink slips under most air coolers.",
+      "memory_type": "DDR5",
+      "module_capacity_gb": 16,
+      "modules": 2,
+      "speed_mhz": 6000
+    },
+    {
+      "id": "ram-delta-rgb-ddr5-6000-32",
+      "name": "TeamGroup T-Force Delta RGB DDR5-6000 2x16GB",
+      "price": 105,
+      "description": "Wide-angle RGB diffuser turns these modules into the centrepiece of a glass-sided gaming PC. Speed is well matched to current mid-range and high-end processors.",
+      "memory_type": "DDR5",
+      "module_capacity_gb": 16,
+      "modules": 2,
+      "speed_mhz": 6000
+    },
+    {
+      "id": "ram-renegade-ddr5-7200-32",
+      "name": "Kingston FURY Renegade DDR5-7200 2x16GB",
+      "price": 139,
+      "description": "High-frequency memory for enthusiasts with Intel processors and boards that can handle it. Check the motherboard support list before enabling the XMP profile.",
+      "memory_type": "DDR5",
+      "module_capacity_gb": 16,
+      "modules": 2,
+      "speed_mhz": 7200
+    },
+    {
+      "id": "ram-vengeance-ddr5-6000-64",
+      "name": "Corsair Vengeance DDR5-6000 2x32GB",
+      "price": 179,
+      "description": "64 GB of DDR5 in compact black modules without lighting. A comfortable amount for 4K video projects, large code bases, and local AI experiments.",
+      "memory_type": "DDR5",
+      "module_capacity_gb": 32,
+      "modules": 2,
+      "speed_mhz": 6000
+    },
+    {
+      "id": "ram-dominator-titanium-ddr5-6600-64",
+      "name": "Corsair Dominator Titanium RGB DDR5-6600 2x32GB",
+      "price": 299,
+      "description": "Luxury DDR5 with forged aluminium heat spreaders and refined RGB lighting. Aimed at flagship creator and gaming systems.",
+      "memory_type": "DDR5",
+      "module_capacity_gb": 32,
+      "modules": 2,
+      "speed_mhz": 6600
+    },
+    {
+      "id": "ram-vengeance-ddr5-5600-96",
+      "name": "Corsair Vengeance DDR5-5600 2x48GB",
+      "price": 249,
+      "description": "Two 48 GB modules provide 96 GB in total while occupying just a pair of slots, so even Mini-ITX boards can host serious workloads such as rendering and virtualisation.",
+      "memory_type": "DDR5",
+      "module_capacity_gb": 48,
+      "modules": 2,
+      "speed_mhz": 5600
     }
   ],
   "gpus": [
@@ -116,25 +774,181 @@
       "id": "gpu-rtx4070-fe",
       "name": "NVIDIA GeForce RTX 4070 Founders Edition",
       "price": 549,
+      "description": "Compact, energy-efficient graphics card for 1440p gaming with ray tracing and DLSS. Its short length and modest power draw suit small cases, and CUDA support helps with rendering and light AI work.",
       "length_mm": 244,
       "tdp_w": 200,
-      "recommended_psu_w": 650
+      "recommended_psu_w": 650,
+      "vram_gb": 12
     },
     {
       "id": "gpu-rx7800xt",
       "name": "AMD Radeon RX 7800 XT",
       "price": 499,
+      "description": "Graphics card for high-refresh 1440p gaming with a generous amount of video memory for the price. Strong value in games without heavy ray tracing.",
       "length_mm": 267,
       "tdp_w": 263,
-      "recommended_psu_w": 700
+      "recommended_psu_w": 700,
+      "vram_gb": 16
     },
     {
       "id": "gpu-rtx4090-strix",
       "name": "ASUS ROG Strix GeForce RTX 4090 OC",
       "price": 1999,
-      "length_mm": 36,
+      "description": "Flagship graphics card for 4K gaming with ray tracing, 3D rendering, and training neural networks. It is huge and power-hungry, and needs a roomy, well-ventilated case and a powerful power supply.",
+      "length_mm": 358,
       "tdp_w": 450,
-      "recommended_psu_w": 1000
+      "recommended_psu_w": 1000,
+      "vram_gb": 24
+    },
+    {
+      "id": "gpu-rtx3050-windforce-6g",
+      "name": "Gigabyte GeForce RTX 3050 WINDFORCE OC 6G",
+      "price": 179,
+      "description": "Takes all its power from the motherboard slot, so it can revive an old office PC with a weak power supply. Good for esports titles and light 1080p gaming.",
+      "length_mm": 191,
+      "tdp_w": 70,
+      "recommended_psu_w": 300,
+      "vram_gb": 6
+    },
+    {
+      "id": "gpu-rx6600-pulse",
+      "name": "Sapphire PULSE Radeon RX 6600",
+      "price": 199,
+      "description": "Very short dual-fan card for 1080p gaming at medium to high settings. Low power consumption makes it easy to place in small or older systems.",
+      "length_mm": 193,
+      "tdp_w": 140,
+      "recommended_psu_w": 500,
+      "vram_gb": 8
+    },
+    {
+      "id": "gpu-arc-b570-challenger",
+      "name": "ASRock Intel Arc B570 Challenger 10GB OC",
+      "price": 219,
+      "description": "Entry-level Battlemage card with more video memory than most rivals in its class. Works best on a modern platform with Resizable BAR enabled.",
+      "length_mm": 249,
+      "tdp_w": 150,
+      "recommended_psu_w": 600,
+      "vram_gb": 10
+    },
+    {
+      "id": "gpu-arc-b580",
+      "name": "Intel Arc B580 Limited Edition",
+      "price": 249,
+      "description": "Minimalist dual-fan card with 12 GB of memory for 1080p and light 1440p gaming. Strong media engines, including AV1 encoding, appeal to beginner streamers.",
+      "length_mm": 272,
+      "tdp_w": 190,
+      "recommended_psu_w": 600,
+      "vram_gb": 12
+    },
+    {
+      "id": "gpu-rx7600-pulse",
+      "name": "Sapphire PULSE Radeon RX 7600",
+      "price": 259,
+      "description": "Solid 1080p performer for popular online and story games. Compact dimensions and a single power connector keep installation simple.",
+      "length_mm": 240,
+      "tdp_w": 185,
+      "recommended_psu_w": 550,
+      "vram_gb": 8
+    },
+    {
+      "id": "gpu-rtx3060-ventus-12g",
+      "name": "MSI GeForce RTX 3060 VENTUS 2X 12G OC",
+      "price": 269,
+      "description": "Previous-generation card whose 12 GB of memory is still useful for Blender, CUDA software, and small AI models. Comfortable for 1080p gaming.",
+      "length_mm": 235,
+      "tdp_w": 170,
+      "recommended_psu_w": 550,
+      "vram_gb": 12
+    },
+    {
+      "id": "gpu-rtx4060-ventus",
+      "name": "MSI GeForce RTX 4060 VENTUS 2X BLACK 8G OC",
+      "price": 289,
+      "description": "Frugal 1080p card with DLSS 3 frame generation in a case-friendly size. Barely warms up a small Micro-ATX or Mini-ITX build.",
+      "length_mm": 199,
+      "tdp_w": 115,
+      "recommended_psu_w": 550,
+      "vram_gb": 8
+    },
+    {
+      "id": "gpu-rtx5060-ventus",
+      "name": "MSI GeForce RTX 5060 8G VENTUS 2X OC",
+      "price": 299,
+      "description": "Current-generation GeForce for high-settings 1080p play with DLSS 4 support. The short two-fan design slots into nearly any case.",
+      "length_mm": 197,
+      "tdp_w": 145,
+      "recommended_psu_w": 550,
+      "vram_gb": 8
+    },
+    {
+      "id": "gpu-rx9060xt-pulse-16g",
+      "name": "Sapphire PULSE Radeon RX 9060 XT 16GB",
+      "price": 349,
+      "description": "Sixteen gigabytes of video memory give it breathing room in texture-heavy games at 1080p and 1440p. Improved ray tracing and FSR 4 mark a clear step over older Radeons.",
+      "length_mm": 240,
+      "tdp_w": 170,
+      "recommended_psu_w": 450,
+      "vram_gb": 16
+    },
+    {
+      "id": "gpu-rtx5060ti-ventus-16g",
+      "name": "MSI GeForce RTX 5060 Ti 16G VENTUS 2X OC PLUS",
+      "price": 429,
+      "description": "Entry point to 1440p gaming that doubles as a sensible card for rendering and running local AI models, thanks to CUDA and plenty of memory.",
+      "length_mm": 227,
+      "tdp_w": 180,
+      "recommended_psu_w": 600,
+      "vram_gb": 16
+    },
+    {
+      "id": "gpu-rtx5070-fe",
+      "name": "NVIDIA GeForce RTX 5070 Founders Edition",
+      "price": 549,
+      "description": "Slim two-slot card that brings smooth 1440p gaming to compact cases. Supports DLSS 4 multi-frame generation and hardware ray tracing.",
+      "length_mm": 242,
+      "tdp_w": 250,
+      "recommended_psu_w": 650,
+      "vram_gb": 12
+    },
+    {
+      "id": "gpu-rx9070xt-pulse",
+      "name": "Sapphire PULSE Radeon RX 9070 XT",
+      "price": 629,
+      "description": "Powerful Radeon for maxed-out 1440p and entry into 4K. The cooler is long and thick, so measure the case before ordering.",
+      "length_mm": 320,
+      "tdp_w": 304,
+      "recommended_psu_w": 750,
+      "vram_gb": 16
+    },
+    {
+      "id": "gpu-rtx5070ti-ventus",
+      "name": "MSI GeForce RTX 5070 Ti 16G VENTUS 3X OC",
+      "price": 779,
+      "description": "Triple-fan card for high-refresh 1440p and comfortable 4K gaming with DLSS 4. The memory capacity also helps in video editing and 3D scenes.",
+      "length_mm": 303,
+      "tdp_w": 300,
+      "recommended_psu_w": 750,
+      "vram_gb": 16
+    },
+    {
+      "id": "gpu-rtx5080-fe",
+      "name": "NVIDIA GeForce RTX 5080 Founders Edition",
+      "price": 999,
+      "description": "High-end 4K gaming in a remarkably thin two-slot body. Demands good case airflow and a quality power supply.",
+      "length_mm": 304,
+      "tdp_w": 360,
+      "recommended_psu_w": 850,
+      "vram_gb": 16
+    },
+    {
+      "id": "gpu-rtx5090-fe",
+      "name": "NVIDIA GeForce RTX 5090 Founders Edition",
+      "price": 1999,
+      "description": "The most powerful GeForce of its generation, meant for 4K at extreme frame rates, professional rendering, and large AI models. Heat output is considerable.",
+      "length_mm": 304,
+      "tdp_w": 575,
+      "recommended_psu_w": 1000,
+      "vram_gb": 32
     }
   ],
   "psus": [
@@ -142,6 +956,7 @@
       "id": "psu-rm850x",
       "name": "Corsair RM850x",
       "price": 139,
+      "description": "Fully modular, high-efficiency power supply whose fan stays off at low load, so it is very quiet. Enough headroom for a powerful gaming PC and future upgrades.",
       "wattage_w": 850,
       "form_factor": "ATX"
     },
@@ -149,6 +964,7 @@
       "id": "psu-sf750",
       "name": "Corsair SF750",
       "price": 169,
+      "description": "Small, fully modular power supply for compact Mini-ITX builds. It packs enough power for a high-performance gaming PC into a tiny case and stays quiet at low load.",
       "wattage_w": 750,
       "form_factor": "SFX"
     },
@@ -156,7 +972,120 @@
       "id": "psu-pure-power-12m-650",
       "name": "be quiet! Pure Power 12 M 650W",
       "price": 89,
-      "wattage_w": "650W",
+      "description": "Quiet, efficient modular power supply for a mid-range gaming or home PC. A sensible budget choice for builds without a power-hungry graphics card.",
+      "wattage_w": 650,
+      "form_factor": "ATX"
+    },
+    {
+      "id": "psu-sfx-power-3-450",
+      "name": "be quiet! SFX Power 3 450W",
+      "price": 69,
+      "description": "Entry-level SFX unit for small office and home theatre computers. The cables are fixed, and output is enough for a modest graphics card.",
+      "wattage_w": 450,
+      "form_factor": "SFX"
+    },
+    {
+      "id": "psu-system-power-10-550",
+      "name": "be quiet! System Power 10 550W",
+      "price": 55,
+      "description": "No-frills Bronze-rated supply for basic home, study, and entry gaming PCs. Runs quietly at everyday loads.",
+      "wattage_w": 550,
+      "form_factor": "ATX"
+    },
+    {
+      "id": "psu-cx650",
+      "name": "Corsair CX650",
+      "price": 64,
+      "description": "Bronze-certified workhorse for mainstream builds with a mid-range graphics card. Non-modular cables need a little patience when tidying up.",
+      "wattage_w": 650,
+      "form_factor": "ATX"
+    },
+    {
+      "id": "psu-mag-a650bn",
+      "name": "MSI MAG A650BN",
+      "price": 59,
+      "description": "Low-cost 650 W unit with 80 PLUS Bronze efficiency and a full set of protections. Everything a budget gaming PC requires, without modular cabling.",
+      "wattage_w": 650,
+      "form_factor": "ATX"
+    },
+    {
+      "id": "psu-focus-gx-750",
+      "name": "Seasonic FOCUS GX-750",
+      "price": 119,
+      "description": "Compact Gold-rated ATX supply with fully detachable cables and a hybrid fan mode. A trusted partner for single-GPU gaming systems.",
+      "wattage_w": 750,
+      "form_factor": "ATX"
+    },
+    {
+      "id": "psu-mag-a850gl",
+      "name": "MSI MAG A850GL PCIE5",
+      "price": 109,
+      "description": "Comes with a native 16-pin cable for recent GeForce cards, so no adapters are needed. Full modularity and Gold efficiency suit upper mid-range PCs.",
+      "wattage_w": 850,
+      "form_factor": "ATX"
+    },
+    {
+      "id": "psu-pure-power-12m-850",
+      "name": "be quiet! Pure Power 12 M 850W",
+      "price": 119,
+      "description": "Calm, low-noise supply with modular cables and ATX 3.0 support. Leaves headroom for a powerful graphics card in a quiet workstation.",
+      "wattage_w": 850,
+      "form_factor": "ATX"
+    },
+    {
+      "id": "psu-v850-sfx",
+      "name": "Cooler Master V850 SFX Gold",
+      "price": 159,
+      "description": "Packs 850 W into the small SFX format and includes a bracket for ATX cases. Fully modular cables help in cramped Mini-ITX interiors.",
+      "wattage_w": 850,
+      "form_factor": "SFX"
+    },
+    {
+      "id": "psu-rm1000x",
+      "name": "Corsair RM1000x",
+      "price": 189,
+      "description": "Kilowatt-class Gold unit whose fan does not spin under light loads. Made for flagship graphics cards and overclocked processors.",
+      "wattage_w": 1000,
+      "form_factor": "ATX"
+    },
+    {
+      "id": "psu-sf1000",
+      "name": "Corsair SF1000",
+      "price": 229,
+      "description": "Enthusiast SFX supply that allows top-end graphics cards inside a tiny chassis. Platinum efficiency keeps both heat and noise down.",
+      "wattage_w": 1000,
+      "form_factor": "SFX"
+    },
+    {
+      "id": "psu-dark-power-13-1000",
+      "name": "be quiet! Dark Power 13 1000W",
+      "price": 269,
+      "description": "Titanium-rated unit with a frameless fan for near-silent high-end systems. An overclocking switch merges the 12 V rails when needed.",
+      "wattage_w": 1000,
+      "form_factor": "ATX"
+    },
+    {
+      "id": "psu-prime-tx-1000",
+      "name": "Seasonic PRIME TX-1000",
+      "price": 319,
+      "description": "Reference-grade 80 PLUS Titanium supply for workstations that run around the clock. Extremely stable voltages and a switchable hybrid fan mode.",
+      "wattage_w": 1000,
+      "form_factor": "ATX"
+    },
+    {
+      "id": "psu-straight-power-12-1200",
+      "name": "be quiet! Straight Power 12 1200W",
+      "price": 239,
+      "description": "Platinum efficiency and a very quiet fan in a fully modular package. Intended for powerful graphics cards and many-core processors.",
+      "wattage_w": 1200,
+      "form_factor": "ATX"
+    },
+    {
+      "id": "psu-hx1500i",
+      "name": "Corsair HX1500i",
+      "price": 369,
+      "description": "Huge power reserve for multi-GPU rendering or extreme overclocking, with digital monitoring through Corsair iCUE. Excessive for an ordinary gaming PC.",
+      "wattage_w": 1500,
       "form_factor": "ATX"
     }
   ],
@@ -165,6 +1094,7 @@
       "id": "case-north",
       "name": "Fractal Design North",
       "price": 139,
+      "description": "Elegant mid-tower case with a front panel of real wood slats that looks like furniture in a living room or home office. Good airflow and quiet fans without flashy lighting.",
       "supported_motherboards": [
         "ATX",
         "Micro-ATX",
@@ -173,12 +1103,14 @@
       "max_gpu_length_mm": 355,
       "supported_psu": [
         "ATX"
-      ]
+      ],
+      "max_cooler_height_mm": 170
     },
     {
       "id": "case-h5-flow",
       "name": "NZXT H5 Flow",
       "price": 89,
+      "description": "Compact mid-tower case with a perforated front panel and strong airflow that keeps hot gaming components cool. A tempered glass side panel shows off the build.",
       "supported_motherboards": [
         "ATX",
         "Micro-ATX",
@@ -187,19 +1119,1311 @@
       "max_gpu_length_mm": 365,
       "supported_psu": [
         "ATX"
-      ]
+      ],
+      "max_cooler_height_mm": 165
     },
     {
       "id": "case-nr200p",
       "name": "Cooler Master MasterBox NR200P",
       "price": 99,
+      "description": "Small Mini-ITX case for a compact gaming PC that fits on a desk or is easy to carry. Despite its size it accepts long graphics cards, but requires a small SFX power supply.",
       "supported_motherboards": [
         "Mini-ITX"
       ],
       "max_gpu_length_mm": 330,
       "supported_psu": [
         "SFX"
-      ]
+      ],
+      "max_cooler_height_mm": 155
+    },
+    {
+      "id": "case-q300l",
+      "name": "Cooler Master MasterBox Q300L",
+      "price": 49,
+      "description": "Small cube-like tower for Micro-ATX builds with magnetic dust filters and a movable front-panel module. A thrifty shell for study or entry gaming PCs.",
+      "supported_motherboards": [
+        "Micro-ATX",
+        "Mini-ITX"
+      ],
+      "max_gpu_length_mm": 360,
+      "supported_psu": [
+        "ATX"
+      ],
+      "max_cooler_height_mm": 159
+    },
+    {
+      "id": "case-cc560-v2",
+      "name": "DeepCool CC560 V2",
+      "price": 59,
+      "description": "Ready to use out of the box: four LED fans are already installed. The mesh front and glass side make it a popular first gaming case.",
+      "supported_motherboards": [
+        "ATX",
+        "Micro-ATX",
+        "Mini-ITX"
+      ],
+      "max_gpu_length_mm": 370,
+      "supported_psu": [
+        "ATX"
+      ],
+      "max_cooler_height_mm": 165
+    },
+    {
+      "id": "case-air-903-max",
+      "name": "Montech AIR 903 MAX",
+      "price": 79,
+      "description": "Spacious tower with four large ARGB fans and a mesh front for hot components. Even oversized boards and very long graphics cards fit.",
+      "supported_motherboards": [
+        "E-ATX",
+        "ATX",
+        "Micro-ATX",
+        "Mini-ITX"
+      ],
+      "max_gpu_length_mm": 400,
+      "supported_psu": [
+        "ATX"
+      ],
+      "max_cooler_height_mm": 180
+    },
+    {
+      "id": "case-ap201",
+      "name": "ASUS Prime AP201",
+      "price": 79,
+      "description": "Compact Micro-ATX chassis wrapped in fine mesh on nearly every side. Unlit and tidy, yet able to host a long graphics card.",
+      "supported_motherboards": [
+        "Micro-ATX",
+        "Mini-ITX"
+      ],
+      "max_gpu_length_mm": 338,
+      "supported_psu": [
+        "ATX"
+      ],
+      "max_cooler_height_mm": 170
+    },
+    {
+      "id": "case-pop-air-rgb",
+      "name": "Fractal Design Pop Air RGB",
+      "price": 99,
+      "description": "Playful mid-tower with RGB fans behind a honeycomb mesh front and a hidden storage drawer at the bottom. Easy to work in for first-time builders.",
+      "supported_motherboards": [
+        "ATX",
+        "Micro-ATX",
+        "Mini-ITX"
+      ],
+      "max_gpu_length_mm": 405,
+      "supported_psu": [
+        "ATX"
+      ],
+      "max_cooler_height_mm": 170
+    },
+    {
+      "id": "case-pop-silent",
+      "name": "Fractal Design Pop Silent",
+      "price": 99,
+      "description": "Sound-damped panels hush fan and drive noise in a bedroom or office. A closed front and no lighting give it a discreet look.",
+      "supported_motherboards": [
+        "ATX",
+        "Micro-ATX",
+        "Mini-ITX"
+      ],
+      "max_gpu_length_mm": 380,
+      "supported_psu": [
+        "ATX"
+      ],
+      "max_cooler_height_mm": 170
+    },
+    {
+      "id": "case-pop-mini-silent",
+      "name": "Fractal Design Pop Mini Silent",
+      "price": 89,
+      "description": "Shorter Micro-ATX take on the noise-damped Pop Silent. Good for a quiet work computer that stands next to the desk.",
+      "supported_motherboards": [
+        "Micro-ATX",
+        "Mini-ITX"
+      ],
+      "max_gpu_length_mm": 340,
+      "supported_psu": [
+        "ATX"
+      ],
+      "max_cooler_height_mm": 170
+    },
+    {
+      "id": "case-lancool-216",
+      "name": "Lian Li LANCOOL 216",
+      "price": 99,
+      "description": "Two giant 160 mm front fans push a lot of air at low speed. The roomy interior welcomes tall coolers and long graphics cards.",
+      "supported_motherboards": [
+        "ATX",
+        "Micro-ATX",
+        "Mini-ITX"
+      ],
+      "max_gpu_length_mm": 392,
+      "supported_psu": [
+        "ATX"
+      ],
+      "max_cooler_height_mm": 180
+    },
+    {
+      "id": "case-4000d-airflow",
+      "name": "Corsair 4000D Airflow",
+      "price": 94,
+      "description": "Neutral mid-tower with a steel mesh front and generous cable channels. A safe pick for a cool, unlit gaming or work PC.",
+      "supported_motherboards": [
+        "ATX",
+        "Micro-ATX",
+        "Mini-ITX"
+      ],
+      "max_gpu_length_mm": 360,
+      "supported_psu": [
+        "ATX"
+      ],
+      "max_cooler_height_mm": 170
+    },
+    {
+      "id": "case-4000x-rgb",
+      "name": "Corsair iCUE 4000X RGB",
+      "price": 129,
+      "description": "Three glass panels and three RGB front fans put the hardware on display. Choose it for appearance first, since the solid front restricts airflow somewhat.",
+      "supported_motherboards": [
+        "ATX",
+        "Micro-ATX",
+        "Mini-ITX"
+      ],
+      "max_gpu_length_mm": 360,
+      "supported_psu": [
+        "ATX"
+      ],
+      "max_cooler_height_mm": 170
+    },
+    {
+      "id": "case-pure-base-500",
+      "name": "be quiet! Pure Base 500",
+      "price": 89,
+      "description": "Insulated front, top, and sides make this one of the quietest compact ATX cases. Clean lines without lighting suit a home office.",
+      "supported_motherboards": [
+        "ATX",
+        "Micro-ATX",
+        "Mini-ITX"
+      ],
+      "max_gpu_length_mm": 369,
+      "supported_psu": [
+        "ATX"
+      ],
+      "max_cooler_height_mm": 190
+    },
+    {
+      "id": "case-define-7",
+      "name": "Fractal Design Define 7",
+      "price": 179,
+      "description": "Heavy sound-damped tower with an interchangeable vented top and a flexible interior for many drives. Built for silent workstations and home servers.",
+      "supported_motherboards": [
+        "E-ATX",
+        "ATX",
+        "Micro-ATX",
+        "Mini-ITX"
+      ],
+      "max_gpu_length_mm": 470,
+      "supported_psu": [
+        "ATX"
+      ],
+      "max_cooler_height_mm": 185
+    },
+    {
+      "id": "case-torrent",
+      "name": "Fractal Design Torrent",
+      "price": 209,
+      "description": "Air-cooling champion with two 180 mm front fans and three more in the floor. Takes the largest graphics cards and tower coolers.",
+      "supported_motherboards": [
+        "E-ATX",
+        "ATX",
+        "Micro-ATX",
+        "Mini-ITX"
+      ],
+      "max_gpu_length_mm": 461,
+      "supported_psu": [
+        "ATX"
+      ],
+      "max_cooler_height_mm": 188
+    },
+    {
+      "id": "case-ridge",
+      "name": "Fractal Design Ridge",
+      "price": 129,
+      "description": "Slim console-style case that stands or lies next to a TV. Accepts a full-length graphics card on a riser but only low-profile processor coolers.",
+      "supported_motherboards": [
+        "Mini-ITX"
+      ],
+      "max_gpu_length_mm": 335,
+      "supported_psu": [
+        "SFX"
+      ],
+      "max_cooler_height_mm": 70
+    },
+    {
+      "id": "case-a4-h2o",
+      "name": "Lian Li A4-H2O",
+      "price": 149,
+      "description": "Eleven-litre aluminium sandwich case for experienced builders. A long graphics card fits, while air cooling is restricted to very low models.",
+      "supported_motherboards": [
+        "Mini-ITX"
+      ],
+      "max_gpu_length_mm": 322,
+      "supported_psu": [
+        "SFX"
+      ],
+      "max_cooler_height_mm": 55
+    },
+    {
+      "id": "case-terra",
+      "name": "Fractal Design Terra",
+      "price": 179,
+      "description": "Anodised aluminium panels and a real walnut strip make this tiny case look like designer audio gear. Best on a visible desk or living-room shelf.",
+      "supported_motherboards": [
+        "Mini-ITX"
+      ],
+      "max_gpu_length_mm": 322,
+      "supported_psu": [
+        "SFX"
+      ],
+      "max_cooler_height_mm": 48
+    }
+  ],
+  "coolers": [
+    {
+      "id": "cooler-se-214-xt",
+      "name": "ID-COOLING SE-214-XT",
+      "price": 19,
+      "description": "Basic four-heatpipe tower that is a clear improvement over stock coolers. Enough for six-core and efficient eight-core processors.",
+      "supported_sockets": [
+        "LGA1700",
+        "LGA1200",
+        "LGA1151",
+        "AM5",
+        "AM4"
+      ],
+      "max_tdp_w": 180,
+      "height_mm": 152
+    },
+    {
+      "id": "cooler-ag400",
+      "name": "DeepCool AG400",
+      "price": 25,
+      "description": "Slim single tower with direct-touch heatpipes that does not hang over the memory slots. A great value match for mainstream processors.",
+      "supported_sockets": [
+        "LGA1851",
+        "LGA1700",
+        "LGA1200",
+        "LGA1151",
+        "AM5",
+        "AM4"
+      ],
+      "max_tdp_w": 220,
+      "height_mm": 150
+    },
+    {
+      "id": "cooler-ag400-argb",
+      "name": "DeepCool AG400 ARGB",
+      "price": 32,
+      "description": "Same efficient tower as the regular AG400 with an addressable RGB fan. Adds colour to a windowed gaming PC.",
+      "supported_sockets": [
+        "LGA1851",
+        "LGA1700",
+        "LGA1200",
+        "LGA1151",
+        "AM5",
+        "AM4"
+      ],
+      "max_tdp_w": 220,
+      "height_mm": 150
+    },
+    {
+      "id": "cooler-se-224-xts",
+      "name": "ID-COOLING SE-224-XTS",
+      "price": 25,
+      "description": "Four direct-contact heatpipes and a 120 mm fan handle warmer mid-range chips. Low weight puts little stress on the motherboard.",
+      "supported_sockets": [
+        "LGA1700",
+        "LGA1200",
+        "LGA1151",
+        "AM5",
+        "AM4"
+      ],
+      "max_tdp_w": 220,
+      "height_mm": 151
+    },
+    {
+      "id": "cooler-ak400",
+      "name": "DeepCool AK400",
+      "price": 35,
+      "description": "Neat matrix-fin tower with a well-behaved fan for everyday and gaming systems. Fits most mid-tower cases.",
+      "supported_sockets": [
+        "LGA1851",
+        "LGA1700",
+        "LGA1200",
+        "LGA1151",
+        "AM5",
+        "AM4"
+      ],
+      "max_tdp_w": 220,
+      "height_mm": 155
+    },
+    {
+      "id": "cooler-pure-rock-slim-2",
+      "name": "be quiet! Pure Rock Slim 2",
+      "price": 29,
+      "description": "Narrow, short tower with a 92 mm fan for small cases. Quiet company for processors with moderate power draw.",
+      "supported_sockets": [
+        "LGA1851",
+        "LGA1700",
+        "LGA1200",
+        "LGA1151",
+        "AM5",
+        "AM4"
+      ],
+      "max_tdp_w": 130,
+      "height_mm": 135
+    },
+    {
+      "id": "cooler-pure-rock-3",
+      "name": "be quiet! Pure Rock 3",
+      "price": 39,
+      "description": "Unlit mid-size tower focused on low noise. Works well in home and office computers.",
+      "supported_sockets": [
+        "LGA1851",
+        "LGA1700",
+        "LGA1200",
+        "LGA1151",
+        "AM5",
+        "AM4"
+      ],
+      "max_tdp_w": 190,
+      "height_mm": 154
+    },
+    {
+      "id": "cooler-pure-rock-3-lx",
+      "name": "be quiet! Pure Rock 3 LX",
+      "price": 49,
+      "description": "ARGB sibling of the Pure Rock 3 with a Light Wings LX fan. Combines soft lighting with restrained acoustics.",
+      "supported_sockets": [
+        "LGA1851",
+        "LGA1700",
+        "LGA1200",
+        "LGA1151",
+        "AM5",
+        "AM4"
+      ],
+      "max_tdp_w": 190,
+      "height_mm": 154
+    },
+    {
+      "id": "cooler-pure-rock-2-fx",
+      "name": "be quiet! Pure Rock 2 FX",
+      "price": 49,
+      "description": "Black single tower with an ARGB Light Wings fan and hub included. For mid-range builds where the cooler should glow, not roar.",
+      "supported_sockets": [
+        "LGA1700",
+        "LGA1200",
+        "LGA1151",
+        "AM5",
+        "AM4"
+      ],
+      "max_tdp_w": 150,
+      "height_mm": 155
+    },
+    {
+      "id": "cooler-pure-rock-pro-3",
+      "name": "be quiet! Pure Rock Pro 3",
+      "price": 55,
+      "description": "Dual-tower heatsink that brings serious cooling capacity to the affordable Pure Rock line. Stays composed under sustained rendering loads.",
+      "supported_sockets": [
+        "LGA1851",
+        "LGA1700",
+        "LGA1200",
+        "LGA1151",
+        "AM5",
+        "AM4"
+      ],
+      "max_tdp_w": 250,
+      "height_mm": 155
+    },
+    {
+      "id": "cooler-shadow-rock-3",
+      "name": "be quiet! Shadow Rock 3",
+      "price": 59,
+      "description": "Asymmetrical tower that keeps the memory slots free while cooling silently. Check the clearance, since it is fairly tall.",
+      "supported_sockets": [
+        "LGA1700",
+        "LGA1200",
+        "LGA1151",
+        "AM5",
+        "AM4"
+      ],
+      "max_tdp_w": 190,
+      "height_mm": 163
+    },
+    {
+      "id": "cooler-ak620",
+      "name": "DeepCool AK620",
+      "price": 59,
+      "description": "Dual tower with six heatpipes and two 120 mm fans for hot processors. Rivals many liquid coolers without pump noise.",
+      "supported_sockets": [
+        "LGA1700",
+        "LGA1200",
+        "LGA1151",
+        "AM5",
+        "AM4"
+      ],
+      "max_tdp_w": 260,
+      "height_mm": 160
+    },
+    {
+      "id": "cooler-pure-rock-lp",
+      "name": "be quiet! Pure Rock LP",
+      "price": 35,
+      "description": "At 45 mm it slides into the thinnest Mini-ITX cases. Pair it with an efficient processor rather than an overclocked one.",
+      "supported_sockets": [
+        "LGA1700",
+        "LGA1200",
+        "LGA1151",
+        "AM5",
+        "AM4"
+      ],
+      "max_tdp_w": 100,
+      "height_mm": 45
+    },
+    {
+      "id": "cooler-an600",
+      "name": "DeepCool AN600",
+      "price": 55,
+      "description": "Top-flow design with six heatpipes and a slim 120 mm fan for compact cases. Air blown downward also cools the parts around the socket.",
+      "supported_sockets": [
+        "LGA1851",
+        "LGA1700",
+        "LGA1200",
+        "LGA1151",
+        "AM5",
+        "AM4"
+      ],
+      "max_tdp_w": 180,
+      "height_mm": 67
+    },
+    {
+      "id": "cooler-shadow-rock-lp",
+      "name": "be quiet! Shadow Rock LP",
+      "price": 59,
+      "description": "Quiet low-profile cooler with a full-size 120 mm fan, intended for home theatre and compact office PCs.",
+      "supported_sockets": [
+        "LGA1700",
+        "LGA1200",
+        "LGA1151",
+        "AM5",
+        "AM4"
+      ],
+      "max_tdp_w": 130,
+      "height_mm": 75
+    },
+    {
+      "id": "cooler-dark-rock-5",
+      "name": "be quiet! Dark Rock 5",
+      "price": 69,
+      "description": "High-end single tower with a virtually inaudible Silent Wings fan. An elegant all-black choice for silent gaming PCs.",
+      "supported_sockets": [
+        "LGA1851",
+        "LGA1700",
+        "LGA1200",
+        "LGA1151",
+        "AM5",
+        "AM4"
+      ],
+      "max_tdp_w": 210,
+      "height_mm": 161
+    },
+    {
+      "id": "cooler-dark-rock-tf-2",
+      "name": "be quiet! Dark Rock TF 2",
+      "price": 89,
+      "description": "Two fans in a horizontal layout cool the processor and surrounding components together. Useful where a tall tower will not fit but performance still matters.",
+      "supported_sockets": [
+        "LGA1851",
+        "LGA1700",
+        "LGA1200",
+        "LGA1151",
+        "AM5",
+        "AM4"
+      ],
+      "max_tdp_w": 230,
+      "height_mm": 134
+    },
+    {
+      "id": "cooler-dark-rock-pro-5",
+      "name": "be quiet! Dark Rock Pro 5",
+      "price": 99,
+      "description": "Flagship dual tower with a switch between silent and performance modes. Tames sixteen-core processors while remaining hard to hear.",
+      "supported_sockets": [
+        "LGA1851",
+        "LGA1700",
+        "LGA1200",
+        "LGA1151",
+        "AM5",
+        "AM4"
+      ],
+      "max_tdp_w": 270,
+      "height_mm": 168
+    }
+  ],
+  "ssds": [
+    {
+      "id": "ssd-a400-480",
+      "name": "Kingston A400 480GB",
+      "price": 32,
+      "description": "Basic SATA drive that breathes new life into an old laptop or desktop with a hard disk. Enough space for the system and office programs.",
+      "capacity_gb": 480,
+      "form_factor": "2.5",
+      "read_speed_mb_s": 500
+    },
+    {
+      "id": "ssd-bx500-1tb",
+      "name": "Crucial BX500 1TB",
+      "price": 59,
+      "description": "Roomy SATA storage for documents, photos, and a moderate game library. Works in any computer with a 2.5-inch bay.",
+      "capacity_gb": 1000,
+      "form_factor": "2.5",
+      "read_speed_mb_s": 540
+    },
+    {
+      "id": "ssd-mx500-1tb",
+      "name": "Crucial MX500 1TB",
+      "price": 75,
+      "description": "Proven SATA model with a DRAM cache and hardware encryption. A steady choice for work PCs without an M.2 slot.",
+      "capacity_gb": 1000,
+      "form_factor": "2.5",
+      "read_speed_mb_s": 560
+    },
+    {
+      "id": "ssd-870-evo-1tb",
+      "name": "Samsung 870 EVO 1TB",
+      "price": 89,
+      "description": "Among the most consistent SATA drives, with high endurance and a long track record. Ideal for upgrading older systems.",
+      "capacity_gb": 1000,
+      "form_factor": "2.5",
+      "read_speed_mb_s": 560
+    },
+    {
+      "id": "ssd-870-qvo-4tb",
+      "name": "Samsung 870 QVO 4TB",
+      "price": 279,
+      "description": "High-capacity QLC drive for media archives and large game collections. Better for reading and storage than for constant heavy writing.",
+      "capacity_gb": 4000,
+      "form_factor": "2.5",
+      "read_speed_mb_s": 560
+    },
+    {
+      "id": "ssd-nv3-500",
+      "name": "Kingston NV3 500GB",
+      "price": 42,
+      "description": "Small PCIe 4.0 system drive for office and study computers. Quick to boot, though game libraries will soon outgrow it.",
+      "capacity_gb": 500,
+      "form_factor": "M.2",
+      "read_speed_mb_s": 5000
+    },
+    {
+      "id": "ssd-nv3-1tb",
+      "name": "Kingston NV3 1TB",
+      "price": 62,
+      "description": "Affordable NVMe drive that balances capacity and speed for a first gaming PC. The single-sided board fits laptops as well.",
+      "capacity_gb": 1000,
+      "form_factor": "M.2",
+      "read_speed_mb_s": 6000
+    },
+    {
+      "id": "ssd-980-1tb",
+      "name": "Samsung 980 1TB",
+      "price": 79,
+      "description": "PCIe 3.0 drive that makes sense for older motherboards and laptops. Runs cool and reliably in daily use.",
+      "capacity_gb": 1000,
+      "form_factor": "M.2",
+      "read_speed_mb_s": 3500
+    },
+    {
+      "id": "ssd-blue-sn580-1tb",
+      "name": "WD Blue SN580 1TB",
+      "price": 69,
+      "description": "Everyday NVMe storage for content creation hobbyists and home users. Low power draw helps in notebooks and small PCs.",
+      "capacity_gb": 1000,
+      "form_factor": "M.2",
+      "read_speed_mb_s": 4150
+    },
+    {
+      "id": "ssd-p3-plus-1tb",
+      "name": "Crucial P3 Plus 1TB",
+      "price": 65,
+      "description": "Simple Gen4 upgrade from a SATA disk for home PCs. Best for loading games and files rather than long sustained writes.",
+      "capacity_gb": 1000,
+      "form_factor": "M.2",
+      "read_speed_mb_s": 5000
+    },
+    {
+      "id": "ssd-nm790-1tb",
+      "name": "Lexar NM790 1TB",
+      "price": 79,
+      "description": "Delivers near top-end Gen4 speed from an efficient controller without DRAM. Well suited to gaming PCs and consoles.",
+      "capacity_gb": 1000,
+      "form_factor": "M.2",
+      "read_speed_mb_s": 7400
+    },
+    {
+      "id": "ssd-990-evo-plus-1tb",
+      "name": "Samsung 990 EVO Plus 1TB",
+      "price": 89,
+      "description": "Energy-efficient drive with quick reads for gaming laptops and desktops. Samsung Magician software covers monitoring and firmware updates.",
+      "capacity_gb": 1000,
+      "form_factor": "M.2",
+      "read_speed_mb_s": 7150
+    },
+    {
+      "id": "ssd-kc3000-2tb",
+      "name": "Kingston KC3000 2TB",
+      "price": 149,
+      "description": "High-performance Gen4 drive with a thin graphene heat spreader. Copes confidently with video editing and big project files.",
+      "capacity_gb": 2000,
+      "form_factor": "M.2",
+      "read_speed_mb_s": 7000
+    },
+    {
+      "id": "ssd-t500-2tb",
+      "name": "Crucial T500 2TB",
+      "price": 139,
+      "description": "Fast Gen4 model with a DRAM cache that holds up under mixed work and gaming. Two terabytes leave room for many modern titles.",
+      "capacity_gb": 2000,
+      "form_factor": "M.2",
+      "read_speed_mb_s": 7400
+    },
+    {
+      "id": "ssd-sn850x-2tb",
+      "name": "WD_BLACK SN850X 2TB",
+      "price": 159,
+      "description": "Gaming-oriented drive with predictive loading and a dedicated Game Mode. A favourite for high-end PCs and PlayStation 5.",
+      "capacity_gb": 2000,
+      "form_factor": "M.2",
+      "read_speed_mb_s": 7300
+    },
+    {
+      "id": "ssd-990-pro-2tb",
+      "name": "Samsung 990 PRO 2TB",
+      "price": 169,
+      "description": "Flagship PCIe 4.0 storage for professionals who move large files all day. Excellent random performance keeps heavy applications responsive.",
+      "capacity_gb": 2000,
+      "form_factor": "M.2",
+      "read_speed_mb_s": 7450
+    },
+    {
+      "id": "ssd-t705-2tb",
+      "name": "Crucial T705 2TB",
+      "price": 299,
+      "description": "PCIe 5.0 speed for 8K footage and huge datasets. Needs a Gen5 slot and a proper heatsink to show its full potential.",
+      "capacity_gb": 2000,
+      "form_factor": "M.2",
+      "read_speed_mb_s": 14500
+    }
+  ],
+  "monitors": [
+    {
+      "id": "monitor-va24ehf",
+      "name": "ASUS VA24EHF",
+      "price": 99,
+      "description": "Frameless Full HD display for office work and study, with a refresh rate a step above basic 60 Hz screens. The stand only tilts.",
+      "size_inch": 23.8,
+      "resolution": "1080p",
+      "refresh_rate_hz": 100,
+      "panel": "IPS"
+    },
+    {
+      "id": "monitor-p2422h",
+      "name": "Dell P2422H",
+      "price": 179,
+      "description": "Business monitor with a fully adjustable stand and a built-in USB hub. Comfortable for long days with spreadsheets and documents.",
+      "size_inch": 23.8,
+      "resolution": "1080p",
+      "refresh_rate_hz": 60,
+      "panel": "IPS"
+    },
+    {
+      "id": "monitor-vg249q3a",
+      "name": "ASUS TUF Gaming VG249Q3A",
+      "price": 139,
+      "description": "Fluid 180 Hz picture for shooters and racing games without needing a powerful graphics card. The IPS panel keeps colours steady from the side.",
+      "size_inch": 23.8,
+      "resolution": "1080p",
+      "refresh_rate_hz": 180,
+      "panel": "IPS"
+    },
+    {
+      "id": "monitor-c27g2z",
+      "name": "AOC C27G2Z",
+      "price": 189,
+      "description": "Tightly curved 27-inch screen that pairs deep VA contrast with very high refresh. Aimed at competitive players who also enjoy atmospheric games.",
+      "size_inch": 27,
+      "resolution": "1080p",
+      "refresh_rate_hz": 240,
+      "panel": "VA"
+    },
+    {
+      "id": "monitor-xl2546k",
+      "name": "BenQ ZOWIE XL2546K",
+      "price": 449,
+      "description": "Tournament tool with DyAc+ motion clarity and quick picture profiles. Colours and viewing angles take second place to speed.",
+      "size_inch": 24.5,
+      "resolution": "1080p",
+      "refresh_rate_hz": 240,
+      "panel": "TN"
+    },
+    {
+      "id": "monitor-pa278qv",
+      "name": "ASUS ProArt PA278QV",
+      "price": 269,
+      "description": "Factory-calibrated display covering the full sRGB range for photo editing and design. Its ergonomic stand rotates to portrait.",
+      "size_inch": 27,
+      "resolution": "1440p",
+      "refresh_rate_hz": 75,
+      "panel": "IPS"
+    },
+    {
+      "id": "monitor-m27q",
+      "name": "Gigabyte M27Q",
+      "price": 279,
+      "description": "Versatile QHD gaming monitor with a built-in KVM switch to share one keyboard and mouse between two computers.",
+      "size_inch": 27,
+      "resolution": "1440p",
+      "refresh_rate_hz": 170,
+      "panel": "IPS"
+    },
+    {
+      "id": "monitor-27gp850",
+      "name": "LG UltraGear 27GP850-B",
+      "price": 329,
+      "description": "Nano IPS panel blends quick response with wide DCI-P3 colour. Suits players who also edit photos or video.",
+      "size_inch": 27,
+      "resolution": "1440p",
+      "refresh_rate_hz": 165,
+      "panel": "IPS"
+    },
+    {
+      "id": "monitor-mag-274qrf-qd-e2",
+      "name": "MSI MAG 274QRF QD E2",
+      "price": 319,
+      "description": "Quantum-dot colour and a Rapid IPS panel for vivid, sharp QHD gaming. USB-C with power delivery also makes it convenient for a laptop.",
+      "size_inch": 27,
+      "resolution": "1440p",
+      "refresh_rate_hz": 180,
+      "panel": "IPS"
+    },
+    {
+      "id": "monitor-q27g3xmn",
+      "name": "AOC Q27G3XMN",
+      "price": 279,
+      "description": "Mini-LED backlight with hundreds of dimming zones gives real HDR punch at a mainstream level. Some dark smearing is typical of its VA panel.",
+      "size_inch": 27,
+      "resolution": "1440p",
+      "refresh_rate_hz": 180,
+      "panel": "VA"
+    },
+    {
+      "id": "monitor-odyssey-g5-32",
+      "name": "Samsung Odyssey G5 G55C 32",
+      "price": 299,
+      "description": "Large 1000R curve wraps around the player for immersive single-player worlds. Deep blacks look best in a dim room.",
+      "size_inch": 32,
+      "resolution": "1440p",
+      "refresh_rate_hz": 165,
+      "panel": "VA"
+    },
+    {
+      "id": "monitor-aw2725df",
+      "name": "Alienware AW2725DF",
+      "price": 799,
+      "description": "QD-OLED with near-instant pixel response and an extreme refresh rate for esports in QHD. Perfect blacks make films look superb too.",
+      "size_inch": 26.7,
+      "resolution": "1440p",
+      "refresh_rate_hz": 360,
+      "panel": "OLED"
+    },
+    {
+      "id": "monitor-s2722qc",
+      "name": "Dell S2722QC",
+      "price": 299,
+      "description": "Crisp 4K text and one-cable USB-C charging for laptops. A tidy home-office screen that is not meant for fast gaming.",
+      "size_inch": 27,
+      "resolution": "4k",
+      "refresh_rate_hz": 60,
+      "panel": "IPS"
+    },
+    {
+      "id": "monitor-u2723qe",
+      "name": "Dell UltraSharp U2723QE",
+      "price": 549,
+      "description": "IPS Black technology doubles usual IPS contrast for demanding colour work. The integrated USB-C hub replaces a docking station.",
+      "size_inch": 27,
+      "resolution": "4k",
+      "refresh_rate_hz": 60,
+      "panel": "IPS"
+    },
+    {
+      "id": "monitor-odyssey-g7-28",
+      "name": "Samsung Odyssey G7 G70B 28",
+      "price": 499,
+      "description": "Sharp 4K gaming display for powerful PCs and modern consoles. Built-in smart features stream video without a computer.",
+      "size_inch": 28,
+      "resolution": "4k",
+      "refresh_rate_hz": 144,
+      "panel": "IPS"
+    },
+    {
+      "id": "monitor-m32u",
+      "name": "Gigabyte M32U",
+      "price": 599,
+      "description": "Big high-refresh 4K panel with a KVM switch, equally at home with programming and AAA games. Demands a strong graphics card.",
+      "size_inch": 31.5,
+      "resolution": "4k",
+      "refresh_rate_hz": 144,
+      "panel": "IPS"
+    },
+    {
+      "id": "monitor-pg32ucdm",
+      "name": "ASUS ROG Swift OLED PG32UCDM",
+      "price": 1199,
+      "description": "Premium 4K QD-OLED for flagship graphics cards, with infinite contrast and exceptional motion clarity. Static desktop work calls for burn-in precautions.",
+      "size_inch": 31.5,
+      "resolution": "4k",
+      "refresh_rate_hz": 240,
+      "panel": "OLED"
+    }
+  ],
+  "keyboards": [
+    {
+      "id": "keyboard-k120",
+      "name": "Logitech K120",
+      "price": 15,
+      "description": "Plain spill-resistant office keyboard with a number pad and no backlight. Plug it into USB and start typing.",
+      "switch_type": "membrane",
+      "layout": "full",
+      "is_wireless": false
+    },
+    {
+      "id": "keyboard-k270",
+      "name": "Logitech K270",
+      "price": 25,
+      "description": "Full-size cordless keyboard with media shortcuts and years of battery life. Unlit and practical for home or office desks.",
+      "switch_type": "membrane",
+      "layout": "full",
+      "is_wireless": true
+    },
+    {
+      "id": "keyboard-k380",
+      "name": "Logitech K380",
+      "price": 39,
+      "description": "Pocketable Bluetooth keyboard with round keys that switches between three devices. Quiet enough for shared rooms, with no backlight.",
+      "switch_type": "membrane",
+      "layout": "compact",
+      "is_wireless": true
+    },
+    {
+      "id": "keyboard-cherry-stream",
+      "name": "CHERRY STREAM KEYBOARD",
+      "price": 45,
+      "description": "Flat, whisper-quiet keys modelled on laptop typing. No lighting, just a sober full-size tool for people who write all day.",
+      "switch_type": "membrane",
+      "layout": "full",
+      "is_wireless": false
+    },
+    {
+      "id": "keyboard-g213",
+      "name": "Logitech G213 Prodigy",
+      "price": 49,
+      "description": "Soft mech-dome keys, a palm rest, and five RGB zones for players who dislike loud clicking. Resists small spills.",
+      "switch_type": "membrane",
+      "layout": "full",
+      "is_wireless": false
+    },
+    {
+      "id": "keyboard-k55-core",
+      "name": "Corsair K55 CORE RGB",
+      "price": 39,
+      "description": "First gaming keyboard with ten-zone RGB lighting and cushioned, fairly quiet keys. Media controls are within reach.",
+      "switch_type": "membrane",
+      "layout": "full",
+      "is_wireless": false
+    },
+    {
+      "id": "keyboard-apex-3-tkl",
+      "name": "SteelSeries Apex 3 TKL",
+      "price": 45,
+      "description": "Water-resistant tenkeyless board with eight RGB zones and hushed switches. Leaves more desk space for wide mouse movements.",
+      "switch_type": "membrane",
+      "layout": "tkl",
+      "is_wireless": false
+    },
+    {
+      "id": "keyboard-c2",
+      "name": "Keychron C2",
+      "price": 69,
+      "description": "Wired full-size mechanical keyboard with both Mac and Windows keycaps. A tactile everyday typist without gaming styling.",
+      "switch_type": "mechanical",
+      "layout": "full",
+      "is_wireless": false
+    },
+    {
+      "id": "keyboard-k2-v2",
+      "name": "Keychron K2 Version 2 RGB",
+      "price": 89,
+      "description": "A 75% layout keeps arrows and function keys while saving space. Pairs with three devices over Bluetooth and has RGB backlighting.",
+      "switch_type": "mechanical",
+      "layout": "compact",
+      "is_wireless": true
+    },
+    {
+      "id": "keyboard-alloy-origins-core",
+      "name": "HyperX Alloy Origins Core",
+      "price": 79,
+      "description": "Solid aluminium body and per-key RGB in a tenkeyless format. The detachable USB-C cable makes it easy to carry to tournaments.",
+      "switch_type": "mechanical",
+      "layout": "tkl",
+      "is_wireless": false
+    },
+    {
+      "id": "keyboard-k70-core",
+      "name": "Corsair K70 CORE RGB",
+      "price": 89,
+      "description": "Smooth linear switches with sound-damping foam for softer keystrokes. Per-key RGB and a control dial round out a full-size gaming board.",
+      "switch_type": "mechanical",
+      "layout": "full",
+      "is_wireless": false
+    },
+    {
+      "id": "keyboard-huntsman-mini",
+      "name": "Razer Huntsman Mini",
+      "price": 99,
+      "description": "Tiny 60% board with light-actuated switches and Chroma RGB. Arrow keys move to a second layer, which takes some practice.",
+      "switch_type": "optical",
+      "layout": "compact",
+      "is_wireless": false
+    },
+    {
+      "id": "keyboard-huntsman-v2-tkl",
+      "name": "Razer Huntsman V2 Tenkeyless",
+      "price": 139,
+      "description": "Optical switches and an 8000 Hz polling rate target competitive play. Inner foam and doubleshot PBT keycaps improve sound and durability.",
+      "switch_type": "optical",
+      "layout": "tkl",
+      "is_wireless": false
+    },
+    {
+      "id": "keyboard-k65-plus-wireless",
+      "name": "Corsair K65 PLUS WIRELESS",
+      "price": 159,
+      "description": "Hot-swappable 75% keyboard with pre-lubricated linear switches, RGB, and a multi-function dial. Connects by 2.4 GHz, Bluetooth, or cable.",
+      "switch_type": "mechanical",
+      "layout": "compact",
+      "is_wireless": true
+    },
+    {
+      "id": "keyboard-das-4-professional",
+      "name": "Das Keyboard 4 Professional",
+      "price": 169,
+      "description": "Heavy-duty mechanical board for programmers and writers, with an oversized volume knob and USB hub. Deliberately free of backlighting.",
+      "switch_type": "mechanical",
+      "layout": "full",
+      "is_wireless": false
+    },
+    {
+      "id": "keyboard-g-pro-x-tkl",
+      "name": "Logitech G PRO X TKL LIGHTSPEED",
+      "price": 199,
+      "description": "Tournament-ready wireless keyboard with low-latency LIGHTSPEED radio and RGB lighting. Dedicated media keys and a volume roller remain despite the shorter layout.",
+      "switch_type": "mechanical",
+      "layout": "tkl",
+      "is_wireless": true
+    }
+  ],
+  "mice": [
+    {
+      "id": "mouse-m185",
+      "name": "Logitech M185",
+      "price": 15,
+      "description": "Small cordless mouse for laptops, school, and simple office work. One AA battery lasts up to a year.",
+      "weight_g": 75,
+      "max_dpi": 1000,
+      "is_wireless": true
+    },
+    {
+      "id": "mouse-deathadder-essential",
+      "name": "Razer DeathAdder Essential",
+      "price": 25,
+      "description": "Classic right-handed shape that fills the palm of medium and large hands. An easy way into PC gaming.",
+      "weight_g": 96,
+      "max_dpi": 6400,
+      "is_wireless": false
+    },
+    {
+      "id": "mouse-g203",
+      "name": "Logitech G203 LIGHTSYNC",
+      "price": 29,
+      "description": "Compact six-button mouse with a lively RGB strip. The familiar symmetrical shape fits smaller hands and casual gaming.",
+      "weight_g": 85,
+      "max_dpi": 8000,
+      "is_wireless": false
+    },
+    {
+      "id": "mouse-rival-3",
+      "name": "SteelSeries Rival 3",
+      "price": 29,
+      "description": "Hard-wearing gaming mouse with three RGB zones and a comfortable low shell. Weight is moderate and evenly balanced.",
+      "weight_g": 77,
+      "max_dpi": 8500,
+      "is_wireless": false
+    },
+    {
+      "id": "mouse-pulsefire-haste",
+      "name": "HyperX Pulsefire Haste",
+      "price": 39,
+      "description": "Honeycomb shell and flexible cable make it feel almost weightless in fast shooters. Suits claw and fingertip grips.",
+      "weight_g": 59,
+      "max_dpi": 16000,
+      "is_wireless": false
+    },
+    {
+      "id": "mouse-g305",
+      "name": "Logitech G305 LIGHTSPEED",
+      "price": 39,
+      "description": "Lag-free 2.4 GHz gaming without a charging cable, powered by one AA battery. No RGB lighting to drain it.",
+      "weight_g": 99,
+      "max_dpi": 12000,
+      "is_wireless": true
+    },
+    {
+      "id": "mouse-g502-hero",
+      "name": "Logitech G502 HERO",
+      "price": 49,
+      "description": "Eleven programmable buttons, a free-spinning wheel, and adjustable weights for MMO players and power users. Noticeably heavier than esports mice.",
+      "weight_g": 121,
+      "max_dpi": 25600,
+      "is_wireless": false
+    },
+    {
+      "id": "mouse-basilisk-v3",
+      "name": "Razer Basilisk V3",
+      "price": 59,
+      "description": "Ergonomic right-handed mouse with a thumb rest, multi-function trigger, and electronically controlled scroll wheel. Chroma RGB surrounds the base.",
+      "weight_g": 101,
+      "max_dpi": 26000,
+      "is_wireless": false
+    },
+    {
+      "id": "mouse-g502-x",
+      "name": "Logitech G502 X",
+      "price": 69,
+      "description": "Lighter reinterpretation of the famous G502 with hybrid optical-mechanical switches. The extra thumb button can be repositioned or removed.",
+      "weight_g": 89,
+      "max_dpi": 25600,
+      "is_wireless": false
+    },
+    {
+      "id": "mouse-deathadder-v3",
+      "name": "Razer DeathAdder V3",
+      "price": 69,
+      "description": "Featherweight ergonomic shell with an 8000 Hz polling rate for aim-focused right-handed players. It skips RGB entirely.",
+      "weight_g": 59,
+      "max_dpi": 30000,
+      "is_wireless": false
+    },
+    {
+      "id": "mouse-aerox-3-wireless",
+      "name": "SteelSeries Aerox 3 Wireless (2022)",
+      "price": 79,
+      "description": "Perforated shell with water-resistant electronics and RGB glow from within. Works over 2.4 GHz for games or Bluetooth for work.",
+      "weight_g": 68,
+      "max_dpi": 18000,
+      "is_wireless": true
+    },
+    {
+      "id": "mouse-mx-anywhere-3s",
+      "name": "Logitech MX Anywhere 3S",
+      "price": 79,
+      "description": "Travel-size productivity mouse that tracks even on glass. Hushed clicks do not disturb neighbours in a library or open office.",
+      "weight_g": 99,
+      "max_dpi": 8000,
+      "is_wireless": true
+    },
+    {
+      "id": "mouse-mx-master-3s",
+      "name": "Logitech MX Master 3S",
+      "price": 99,
+      "description": "Sculpted right-handed mouse with a second thumb wheel for timelines and wide spreadsheets. Quiet buttons and multi-device pairing favour work over gaming.",
+      "weight_g": 141,
+      "max_dpi": 8000,
+      "is_wireless": true
+    },
+    {
+      "id": "mouse-g-pro-x-superlight-2",
+      "name": "Logitech G PRO X SUPERLIGHT 2",
+      "price": 159,
+      "description": "Professional esports mouse with a safe symmetrical shape and long battery life. No lighting or extra buttons, just speed.",
+      "weight_g": 60,
+      "max_dpi": 44000,
+      "is_wireless": true
+    },
+    {
+      "id": "mouse-viper-v3-pro",
+      "name": "Razer Viper V3 Pro",
+      "price": 159,
+      "description": "Ultralight wireless mouse for competitive shooters with polling up to 8000 Hz. The symmetrical body supports several grip styles.",
+      "weight_g": 54,
+      "max_dpi": 35000,
+      "is_wireless": true
+    }
+  ],
+  "headsets": [
+    {
+      "id": "headset-h390",
+      "name": "Logitech H390",
+      "price": 29,
+      "description": "Light USB headset for video calls, lessons, and dictation. In-line controls adjust volume and mute the boom microphone.",
+      "is_wireless": false,
+      "has_microphone": true,
+      "has_noise_cancelling": false
+    },
+    {
+      "id": "headset-cloud-stinger-2",
+      "name": "HyperX Cloud Stinger 2",
+      "price": 39,
+      "description": "Lightweight wired headset with a swivel-to-mute microphone. Straightforward stereo sound for the first gaming PC.",
+      "is_wireless": false,
+      "has_microphone": true,
+      "has_noise_cancelling": false
+    },
+    {
+      "id": "headset-hs55-stereo",
+      "name": "Corsair HS55 STEREO",
+      "price": 49,
+      "description": "Soft memory-foam ear pads and a 3.5 mm plug that suits PCs and consoles alike. Lighting is absent, comfort is the point.",
+      "is_wireless": false,
+      "has_microphone": true,
+      "has_noise_cancelling": false
+    },
+    {
+      "id": "headset-blackshark-v2-x",
+      "name": "Razer BlackShark V2 X",
+      "price": 49,
+      "description": "Closed ear cups block a fair amount of outside noise passively, and the flexible boom keeps team chat clear. Weighs little for long sessions.",
+      "is_wireless": false,
+      "has_microphone": true,
+      "has_noise_cancelling": false
+    },
+    {
+      "id": "headset-arctis-nova-1",
+      "name": "SteelSeries Arctis Nova 1",
+      "price": 59,
+      "description": "Ski-goggle style suspension spreads the weight across the head. Wired, light, and equipped with a retractable microphone.",
+      "is_wireless": false,
+      "has_microphone": true,
+      "has_noise_cancelling": false
+    },
+    {
+      "id": "headset-g435",
+      "name": "Logitech G435",
+      "price": 59,
+      "description": "Colourful 165-gram wireless headset sized for younger players and smaller heads. Hidden beamforming microphones replace the usual boom.",
+      "is_wireless": true,
+      "has_microphone": true,
+      "has_noise_cancelling": false
+    },
+    {
+      "id": "headset-zone-vibe-100",
+      "name": "Logitech Zone Vibe 100",
+      "price": 89,
+      "description": "Bluetooth headphones with a flip-to-mute boom for hybrid work. Soft knitted pads and a casual look fit both calls and music.",
+      "is_wireless": true,
+      "has_microphone": true,
+      "has_noise_cancelling": false
+    },
+    {
+      "id": "headset-cloud-iii",
+      "name": "HyperX Cloud III",
+      "price": 89,
+      "description": "Sturdy aluminium-framed headset with plush cushions and a detachable microphone. Connects by 3.5 mm, USB-C, or USB-A.",
+      "is_wireless": false,
+      "has_microphone": true,
+      "has_noise_cancelling": false
+    },
+    {
+      "id": "headset-hs80-rgb-wireless",
+      "name": "Corsair HS80 RGB WIRELESS",
+      "price": 129,
+      "description": "Floating headband and fabric pads stay comfortable on warm evenings. Broadcast-style microphone and RGB logos appeal to streamers.",
+      "is_wireless": true,
+      "has_microphone": true,
+      "has_noise_cancelling": false
+    },
+    {
+      "id": "headset-inzone-h5",
+      "name": "Sony INZONE H5",
+      "price": 129,
+      "description": "Wireless gaming headset that holds a 2.4 GHz and a Bluetooth connection at the same time. Light clamping force helps glasses wearers.",
+      "is_wireless": true,
+      "has_microphone": true,
+      "has_noise_cancelling": false
+    },
+    {
+      "id": "headset-cloud-alpha-wireless",
+      "name": "HyperX Cloud Alpha Wireless",
+      "price": 179,
+      "description": "Exceptional battery life means charging every few weeks instead of every night. Dual-chamber drivers separate footsteps from bass.",
+      "is_wireless": true,
+      "has_microphone": true,
+      "has_noise_cancelling": false
+    },
+    {
+      "id": "headset-arctis-nova-7",
+      "name": "SteelSeries Arctis Nova 7",
+      "price": 179,
+      "description": "Mixes game audio over 2.4 GHz with calls or music over Bluetooth. The retractable microphone disappears for use outdoors.",
+      "is_wireless": true,
+      "has_microphone": true,
+      "has_noise_cancelling": false
+    },
+    {
+      "id": "headset-g-pro-x-2",
+      "name": "Logitech G PRO X 2 LIGHTSPEED",
+      "price": 229,
+      "description": "Graphene drivers and a detachable microphone with voice filters, developed with esports players. Closed ear cups isolate passively.",
+      "is_wireless": true,
+      "has_microphone": true,
+      "has_noise_cancelling": false
+    },
+    {
+      "id": "headset-inzone-h9",
+      "name": "Sony INZONE H9",
+      "price": 249,
+      "description": "Active noise cancelling silences fans and street noise, while spatial sound helps locate opponents. An ambient mode lets voices through.",
+      "is_wireless": true,
+      "has_microphone": true,
+      "has_noise_cancelling": true
+    },
+    {
+      "id": "headset-evolve2-65-flex",
+      "name": "Jabra Evolve2 65 Flex",
+      "price": 249,
+      "description": "Foldable office headset with hybrid active noise cancelling and a hide-away boom arm. Made for open-plan offices and business travel.",
+      "is_wireless": true,
+      "has_microphone": true,
+      "has_noise_cancelling": true
+    },
+    {
+      "id": "headset-arctis-nova-pro-wireless",
+      "name": "SteelSeries Arctis Nova Pro Wireless",
+      "price": 349,
+      "description": "Swappable batteries and a base station mean it never has to stop for charging. Active noise cancelling and dual wireless complete a flagship package.",
+      "is_wireless": true,
+      "has_microphone": true,
+      "has_noise_cancelling": true
     }
   ]
 }

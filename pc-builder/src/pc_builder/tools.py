@@ -1,27 +1,33 @@
 import httpx
 
-from pc_builder.models import Component
-from pc_builder.validator import Catalog, MODELS
+from pc_builder.models import Component, SSDFormFactor
+from pc_builder.validator import MODELS
+from pc_builder.repository import PartsRepo
 
 FRANKFURTER_API_BASE_URL = "https://api.frankfurter.dev" 
 FRANKFURTER_API_TIMEOUT = 5
 
-def search_parts(catalog: Catalog, category: str, max_price: int = None) -> list[Component]:
+def search_parts(repository: PartsRepo, category: str, max_price: int | None = None, order: str = "cheap", limit: int = 8) -> dict:
     if category not in MODELS:
         raise ValueError(f"unknown category {category}. available: {" ".join(MODELS)}")
-    comps = catalog.components.get(category, [])
-    res = sorted([p for p in comps if max_price is None or p.price <= max_price], key=lambda x: x.price)
-    return res
+    
+    items, total = repository.find(category, max_price, order, limit)
+    return {
+        "total": total,
+        "items": items
+    }
 
-def check_compatibility(catalog: Catalog, cpu_id: str, motherboard_id: str, ram_id: str, case_id: str, psu_id: str, gpu_id: str | None = None) -> dict:
-    cpu = find_component_by_id(catalog, "cpus",cpu_id)
-    motherboard  = find_component_by_id(catalog, "motherboards", motherboard_id)
-    ram = find_component_by_id(catalog, "rams", ram_id)
-    case = find_component_by_id(catalog, "cases", case_id)
-    psu = find_component_by_id(catalog, "psus", psu_id)
+def check_compatibility(repository: PartsRepo, cpu_id: str, motherboard_id: str, ram_id: str, case_id: str, psu_id: str, cooler_id: str, ssd_id: str, gpu_id: str | None = None) -> dict:
+    cpu = repository.get("cpus",cpu_id)
+    motherboard  = repository.get("motherboards", motherboard_id)
+    ram = repository.get("rams", ram_id)
+    case = repository.get("cases", case_id)
+    psu = repository.get("psus", psu_id)
+    cooler = repository.get("coolers", cooler_id)
+    ssd = repository.get("ssds", ssd_id)
     gpu = None
     if gpu_id is not None:
-        gpu = find_component_by_id(catalog, "gpus", gpu_id)
+        gpu = repository.get("gpus", gpu_id)
     
     problems: list[str] = []
     if cpu.socket != motherboard.socket:
@@ -38,6 +44,14 @@ def check_compatibility(catalog: Catalog, cpu_id: str, motherboard_id: str, ram_
         problems.append(f"form factor not supported. motherboard's form factor: {motherboard.form_factor.value}, case's supported motherboards: {" ".join(case.supported_motherboards)}")
     if psu.form_factor not in case.supported_psu:
         problems.append(f"form factor not supported. psu form factor: {psu.form_factor.value}, case's supported psu's: {" ".join(case.supported_psu)}")
+    if cpu.socket not in cooler.supported_sockets:
+        problems.append(f"cooler doesn't support cpu socket. cpu socket: {cpu.socket.value}, cooler's supported sockets: {" ".join(cooler.supported_sockets)}")
+    if cooler.max_tdp_w < cpu.tdp_w:
+        problems.append(f"cooler is too weak for cpu. cooler max tdp: {cooler.max_tdp_w}, cpu tdp: {cpu.tdp_w}")
+    if cooler.height_mm > case.max_cooler_height_mm:
+        problems.append(f"cooler is too tall for case. cooler height: {cooler.height_mm}, case's max cooler height: {case.max_cooler_height_mm}")
+    if ssd.form_factor == SSDFormFactor.M2 and motherboard.m2_slots < 1:
+        problems.append(f"no m.2 slot for ssd in motherboard. ssd form factor: {ssd.form_factor.value}, motherboard m.2 slots: {motherboard.m2_slots}")
     if gpu is not None:
         if psu.wattage_w < gpu.recommended_psu_w:
             problems.append(f"psu not have enough wattage for gpu. psu wattage: {psu.wattage_w}, gpu recommended psu: {gpu.recommended_psu_w}")
@@ -48,7 +62,7 @@ def check_compatibility(catalog: Catalog, cpu_id: str, motherboard_id: str, ram_
             problems.append(f"we don't have GPU and CPU: {cpu.id} don't has integrated graphics")
 
     is_compatibile = True if len(problems) == 0 else False
-    total_price = cpu.price + motherboard.price + ram.price + case.price + psu.price
+    total_price = cpu.price + motherboard.price + ram.price + case.price + psu.price + cooler.price + ssd.price
     if gpu is not None:
         total_price += gpu.price
     return {
@@ -78,8 +92,21 @@ def convert_currency(amount: float, from_currency: str, to_currency: str) -> dic
         "converted": converted
     }
 
+def calculate_total(repository: PartsRepo, ids: list[str]) -> dict:
+    if len(ids) == 0:
+        raise ValueError("empty ids list in calculate_total")
 
+    found = {component.id: component for component in repository.get_many(ids)}
+    unknown = [id for id in ids if id not in found]
+    if unknown:
+        raise ValueError(f"components not found. ids: {" ".join(unknown)}")
 
+    # get_many returns each component once, so go through ids to keep repeated ones
+    components = [found[id] for id in ids]
+    return {
+        "items": [{"id": c.id, "name": c.name, "price": c.price} for c in components],
+        "total_price": sum(c.price for c in components)
+    }
 
 def fetch_rate(from_currency: str, to_currency: str) -> float:
     try:
@@ -93,9 +120,3 @@ def fetch_rate(from_currency: str, to_currency: str) -> float:
 
     return resp.json()["rate"]
 
-def find_component_by_id(catalog: Catalog, category: str, id: str) -> Component:
-    cat = catalog.components.get(category, [])
-    for component in cat:
-        if component.id == id:
-                return component
-    raise ValueError(f"component not found. id: {id}")
