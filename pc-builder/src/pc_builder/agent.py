@@ -2,11 +2,11 @@ from anthropic import Anthropic
 from dotenv import load_dotenv
 import json
 
-from pc_builder.validator import Catalog, load_catalog, MODELS
+from pc_builder.validator import MODELS
 from pc_builder.tools import search_parts, check_compatibility, convert_currency
-from pc_builder.db import search_by_meaning
+from pc_builder.db import search_by_meaning, PostgresRepo
 
-catalog: Catalog = load_catalog()
+repo = PostgresRepo()
 
 AGENT_SYSTEM_PROMPT = """You are a consultant at a computer store. You put together PC builds from the store's catalog.
 
@@ -18,7 +18,8 @@ Searching by meaning:
 - search_by_meaning always returns the nearest components, even when nothing in the catalog fits. A result is a candidate, not a match.
 - Read the description and specs of each result and drop the ones that don't have what the customer asked for. A small distance alone doesn't prove a match.
 - If nothing is left, say honestly that the catalog doesn't have it. You may suggest the closest alternative, but say how it differs from the request.
-- If the search returned an error, use search_parts and read the descriptions yourself.
+- If search_by_meaning returned an error, use search_parts and read the descriptions yourself.
+- If search_parts returned an error, the catalog itself is unavailable. Say so honestly and suggest trying again later. Don't say the catalog doesn't have the component, and don't name any components or prices from memory.
 
 Building a PC:
 1. Find components with search_parts. If the customer asked for a particular property, such as a quiet or compact PC, find the parts it depends on with search_by_meaning.
@@ -119,10 +120,10 @@ client = Anthropic()
 def run_tool(name: str, args: dict) -> str:
     match name:
         case "search_parts":
-            output = search_parts(catalog, **args)
+            output = search_parts(repo, **args)
             data = [p.model_dump(mode="json") for p in output]
         case "check_compatibility":
-            data = check_compatibility(catalog, **args)
+            data = check_compatibility(repo, **args)
         case "convert_currency":
             data = convert_currency(**args)
         case "search_by_meaning":

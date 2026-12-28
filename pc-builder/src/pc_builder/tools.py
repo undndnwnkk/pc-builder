@@ -2,26 +2,26 @@ import httpx
 
 from pc_builder.models import Component
 from pc_builder.validator import Catalog, MODELS
+from pc_builder.repository import PartsRepo
 
 FRANKFURTER_API_BASE_URL = "https://api.frankfurter.dev" 
 FRANKFURTER_API_TIMEOUT = 5
 
-def search_parts(catalog: Catalog, category: str, max_price: int = None) -> list[Component]:
+def search_parts(repository: PartsRepo, category: str, max_price: int = None) -> list[Component]:
     if category not in MODELS:
         raise ValueError(f"unknown category {category}. available: {" ".join(MODELS)}")
-    comps = catalog.components.get(category, [])
-    res = sorted([p for p in comps if max_price is None or p.price <= max_price], key=lambda x: x.price)
-    return res
+    
+    return repository.find(category, max_price)
 
-def check_compatibility(catalog: Catalog, cpu_id: str, motherboard_id: str, ram_id: str, case_id: str, psu_id: str, gpu_id: str | None = None) -> dict:
-    cpu = find_component_by_id(catalog, "cpus",cpu_id)
-    motherboard  = find_component_by_id(catalog, "motherboards", motherboard_id)
-    ram = find_component_by_id(catalog, "rams", ram_id)
-    case = find_component_by_id(catalog, "cases", case_id)
-    psu = find_component_by_id(catalog, "psus", psu_id)
+def check_compatibility(repository: PartsRepo, cpu_id: str, motherboard_id: str, ram_id: str, case_id: str, psu_id: str, gpu_id: str | None = None) -> dict:
+    cpu = repository.get("cpus",cpu_id)
+    motherboard  = repository.get("motherboards", motherboard_id)
+    ram = repository.get("rams", ram_id)
+    case = repository.get("cases", case_id)
+    psu = repository.get("psus", psu_id)
     gpu = None
     if gpu_id is not None:
-        gpu = find_component_by_id(catalog, "gpus", gpu_id)
+        gpu = repository.get("gpus", gpu_id)
     
     problems: list[str] = []
     if cpu.socket != motherboard.socket:
@@ -93,9 +93,3 @@ def fetch_rate(from_currency: str, to_currency: str) -> float:
 
     return resp.json()["rate"]
 
-def find_component_by_id(catalog: Catalog, category: str, id: str) -> Component:
-    cat = catalog.components.get(category, [])
-    for component in cat:
-        if component.id == id:
-                return component
-    raise ValueError(f"component not found. id: {id}")
