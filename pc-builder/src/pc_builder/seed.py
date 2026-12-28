@@ -1,7 +1,6 @@
 import os
 import psycopg
 from psycopg.types.json import Jsonb
-from itertools import chain
 from dotenv import load_dotenv
 
 from pc_builder.embeddings import embed
