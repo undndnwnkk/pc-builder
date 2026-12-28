@@ -145,7 +145,7 @@ def run_tool(name: str, args: dict) -> str:
 def run_agent(text: str) -> str:
     messages = [{"role": "user", "content": text}]
     usage_info = []
-    for _ in range(10):
+    for i in range(10):
         res = client.messages.create(
             model="claude-haiku-5-5",
             max_tokens=4000,
@@ -153,13 +153,15 @@ def run_agent(text: str) -> str:
             system=AGENT_SYSTEM_PROMPT,
             messages=messages
         )
+        print(f"lap: {i+1}. input tokens: {res.usage.input_tokens}")
         messages.append({"role": "assistant", "content": res.content})
 
         usage_info.append(res.usage.input_tokens)
         if res.stop_reason != "tool_use":
             print("======================")
-            for i in range(len(usage_info)):
-                print(f"lap {i+1} input tokens: {usage_info[i]}")
+            print()
+            for lap, tokens in enumerate(usage_info, start=1):
+                print(f"lap {lap} input tokens: {tokens}")
             print()
             print(f"overall input tokens: {sum(usage_info)}")
             print("======================")
