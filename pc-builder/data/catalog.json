@@ -4,6 +4,7 @@
       "id": "cpu-7800x3d",
       "name": "AMD Ryzen 7 7800X3D",
       "price": 399,
+      "description": "Eight-core gaming processor with a large 3D V-Cache that delivers very high frame rates in games. It is energy-efficient for its class and easy to cool, a top pick for a high-end gaming PC.",
       "socket": "AM5",
       "memory_types": [
         "DDR5"
@@ -18,6 +19,7 @@
       "id": "cpu-13600k",
       "name": "Intel Core i5-13600K",
       "price": 249,
+      "description": "Versatile 14-core processor with an unlocked multiplier for gaming, streaming, and content creation. It handles heavy multitasking well, but needs a good cooler under full load.",
       "socket": "LGA1700",
       "memory_types": [
         "DDR4",
@@ -33,6 +35,7 @@
       "id": "cpu-5600x",
       "name": "AMD Ryzen 5 5600X",
       "price": 129,
+      "description": "Affordable six-core processor for everyday gaming at 1080p and 1440p. It runs cool and draws little power, but has no integrated graphics, so it needs a separate graphics card.",
       "socket": "AM4",
       "memory_types": [
         "DDR4"
@@ -49,6 +52,7 @@
       "id": "mb-b650-tomahawk",
       "name": "MSI MAG B650 TOMAHAWK WIFI",
       "price": 199,
+      "description": "Solid full-size motherboard for AMD Ryzen gaming builds, with strong power delivery and large heatsinks. Built-in Wi-Fi and four DDR5 slots leave room for future upgrades.",
       "socket": "AM5",
       "chipset": "B650",
       "form_factor": "ATX",
@@ -61,6 +65,7 @@
       "id": "mb-b760m-ds3h-ddr4",
       "name": "Gigabyte B760M DS3H DDR4",
       "price": 109,
+      "description": "Budget compact motherboard for Intel processors that works with inexpensive DDR4 memory. A practical base for a home, office, or entry-level gaming PC.",
       "socket": "LGA1700",
       "chipset": "B760",
       "form_factor": "Micro-ATX",
@@ -73,6 +78,7 @@
       "id": "mb-z390-a",
       "name": "ASUS PRIME Z390-A",
       "price": 149,
+      "description": "Full-size motherboard for older 8th and 9th generation Intel processors, with overclocking support. Suitable for repairing or upgrading an existing PC rather than for a new build.",
       "socket": "LGA1151",
       "chipset": "Z390",
       "form_factor": "ATX",
@@ -87,6 +93,7 @@
       "id": "ram-fury-ddr5-6000-32",
       "name": "Kingston FURY Beast DDR5-6000 2x16GB",
       "price": 99,
+      "description": "Fast 32 GB DDR5 memory kit for modern gaming PCs. Enough for demanding games, streaming, and everyday multitasking at a reasonable price.",
       "memory_type": "DDR5",
       "module_capacity_gb": 16,
       "modules": 2,
@@ -96,6 +103,7 @@
       "id": "ram-lpx-ddr4-3200-16",
       "name": "Corsair Vengeance LPX DDR4-3200 2x8GB",
       "price": 39,
+      "description": "Inexpensive 16 GB DDR4 memory kit for budget gaming, study, and office work. The low-profile modules fit under large air coolers, and there is no backlight.",
       "memory_type": "DDR4",
       "module_capacity_gb": 8,
       "modules": 2,
@@ -105,6 +113,7 @@
       "id": "ram-tz5-ddr5-6400-64",
       "name": "G.Skill Trident Z5 RGB DDR5-6400 2x32GB",
       "price": 209,
+      "description": "High-capacity 64 GB DDR5 memory kit for video editing, 3D rendering, virtual machines, and other heavy workloads. Very fast, with bright RGB lighting for a showcase build.",
       "memory_type": "DDR5",
       "module_capacity_gb": 32,
       "modules": 2,
@@ -116,25 +125,31 @@
       "id": "gpu-rtx4070-fe",
       "name": "NVIDIA GeForce RTX 4070 Founders Edition",
       "price": 549,
+      "description": "Compact, energy-efficient graphics card for 1440p gaming with ray tracing and DLSS. Its short length and modest power draw suit small cases, and CUDA support helps with rendering and light AI work.",
       "length_mm": 244,
       "tdp_w": 200,
-      "recommended_psu_w": 650
+      "recommended_psu_w": 650,
+      "vram_gb": 12
     },
     {
       "id": "gpu-rx7800xt",
       "name": "AMD Radeon RX 7800 XT",
       "price": 499,
+      "description": "Graphics card for high-refresh 1440p gaming with a generous amount of video memory for the price. Strong value in games without heavy ray tracing.",
       "length_mm": 267,
       "tdp_w": 263,
-      "recommended_psu_w": 700
+      "recommended_psu_w": 700,
+      "vram_gb": 16
     },
     {
       "id": "gpu-rtx4090-strix",
       "name": "ASUS ROG Strix GeForce RTX 4090 OC",
       "price": 1999,
-      "length_mm": 36,
+      "description": "Flagship graphics card for 4K gaming with ray tracing, 3D rendering, and training neural networks. It is huge and power-hungry, and needs a roomy, well-ventilated case and a powerful power supply.",
+      "length_mm": 358,
       "tdp_w": 450,
-      "recommended_psu_w": 1000
+      "recommended_psu_w": 1000,
+      "vram_gb": 24
     }
   ],
   "psus": [
@@ -142,6 +157,7 @@
       "id": "psu-rm850x",
       "name": "Corsair RM850x",
       "price": 139,
+      "description": "Fully modular, high-efficiency power supply whose fan stays off at low load, so it is very quiet. Enough headroom for a powerful gaming PC and future upgrades.",
       "wattage_w": 850,
       "form_factor": "ATX"
     },
@@ -149,6 +165,7 @@
       "id": "psu-sf750",
       "name": "Corsair SF750",
       "price": 169,
+      "description": "Small, fully modular power supply for compact Mini-ITX builds. It packs enough power for a high-performance gaming PC into a tiny case and stays quiet at low load.",
       "wattage_w": 750,
       "form_factor": "SFX"
     },
@@ -156,7 +173,8 @@
       "id": "psu-pure-power-12m-650",
       "name": "be quiet! Pure Power 12 M 650W",
       "price": 89,
-      "wattage_w": "650W",
+      "description": "Quiet, efficient modular power supply for a mid-range gaming or home PC. A sensible budget choice for builds without a power-hungry graphics card.",
+      "wattage_w": 650,
       "form_factor": "ATX"
     }
   ],
@@ -165,6 +183,7 @@
       "id": "case-north",
       "name": "Fractal Design North",
       "price": 139,
+      "description": "Elegant mid-tower case with a front panel of real wood slats that looks like furniture in a living room or home office. Good airflow and quiet fans without flashy lighting.",
       "supported_motherboards": [
         "ATX",
         "Micro-ATX",
@@ -179,6 +198,7 @@
       "id": "case-h5-flow",
       "name": "NZXT H5 Flow",
       "price": 89,
+      "description": "Compact mid-tower case with a perforated front panel and strong airflow that keeps hot gaming components cool. A tempered glass side panel shows off the build.",
       "supported_motherboards": [
         "ATX",
         "Micro-ATX",
@@ -193,6 +213,7 @@
       "id": "case-nr200p",
       "name": "Cooler Master MasterBox NR200P",
       "price": 99,
+      "description": "Small Mini-ITX case for a compact gaming PC that fits on a desk or is easy to carry. Despite its size it accepts long graphics cards, but requires a small SFX power supply.",
       "supported_motherboards": [
         "Mini-ITX"
       ],

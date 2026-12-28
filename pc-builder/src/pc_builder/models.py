@@ -6,6 +6,7 @@ from pydantic import BaseModel, Field
 class Socket(str, Enum):
     AM4 = "AM4"
     AM5 = "AM5"
+    LGA1151 = "LGA1151"
     LGA1200 = "LGA1200"
     LGA1700 = "LGA1700"
     LGA1851 = "LGA1851"
@@ -32,6 +33,7 @@ class Component(BaseModel):
     id: str = Field(min_length=1, pattern=r"^[a-z0-9]+(-[a-z0-9]+)*$")
     name: str = Field(min_length=1)
     price: int = Field(gt=0)
+    description: str
 
 
 class CPU(Component):
@@ -69,6 +71,7 @@ class GPU(Component):
     length_mm: int = Field(ge=100)
     tdp_w: int = Field(gt=0)
     recommended_psu_w: int = Field(gt=0)
+    vram_gb: int = Field(gt=0)
 
 
 class PSU(Component):

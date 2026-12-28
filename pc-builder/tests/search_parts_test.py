@@ -5,7 +5,7 @@ from pc_builder.models import PSU, PSUFormFactor
 from pc_builder.validator import Catalog
 
 def _create_psu(price: int) -> PSU:
-    return PSU(id="psushka", name="abcde", price=price, wattage_w=20, form_factor=PSUFormFactor.ATX)
+    return PSU(id="psushka", name="abcde", price=price, description="test psu", wattage_w=20, form_factor=PSUFormFactor.ATX)
 
 def _create_catalog(*prices: int) -> Catalog:
     return Catalog(components={"psus": [_create_psu(p) for p in prices]})
