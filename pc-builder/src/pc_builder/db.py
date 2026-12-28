@@ -52,7 +52,21 @@ class PostgresRepo(PartsRepo):
             raise ValueError("search is temporarily unavailable") from e
 
         return self._to_component(category, row)
-        
+
+    def get_many(self, ids: list[str]) -> list[Component]:
+        SQL = """
+        SELECT id, category, name, price, description, specs
+        FROM components
+        WHERE id = ANY(%s::text[])
+        """
+
+        try:
+            with psycopg.connect(self._url, row_factory=dict_row) as conn:
+                rows = conn.execute(SQL, (ids,)).fetchall()
+        except psycopg.Error as e:
+            raise ValueError("search is temporarily unavailable") from e
+
+        return [self._to_component(row["category"], row) for row in rows]
 
     def _to_component(self, category: str, row: dict) -> Component:
         return MODELS[category].model_validate({

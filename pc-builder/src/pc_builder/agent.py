@@ -4,7 +4,7 @@ import json
 import os
 
 from pc_builder.validator import MODELS
-from pc_builder.tools import search_parts, check_compatibility, convert_currency
+from pc_builder.tools import search_parts, check_compatibility, convert_currency, calculate_total
 from pc_builder.db import search_by_meaning, PostgresRepo
 
 load_dotenv()
@@ -27,14 +27,15 @@ Searching by meaning:
 Building a PC:
 - A build is a CPU, motherboard, RAM, case, power supply, CPU cooler and SSD, plus a graphics card if it is needed. Always pick a cooler and an SSD, even if the customer didn't mention them.
 - The cooler must support the CPU socket, handle the CPU's TDP and fit the case by height. An M.2 SSD needs an M.2 slot on the motherboard.
-- Monitors, keyboards, mice and headsets are not part of the build: offer them only if the customer asks. check_compatibility doesn't check them and total_price doesn't include them, so list them separately with their catalog prices. If the budget has to cover them too, leave room for them when you pick the PC components.
+- Monitors, keyboards, mice and headsets are not part of the build: offer them only if the customer asks. check_compatibility doesn't check them and its total_price doesn't include them. When the customer wants any of them together with a PC, take the overall total from calculate_total. If the budget has to cover them too, leave room for them when you pick the PC components.
 
 Steps:
 1. Find components with search_parts. If the customer asked for a particular property, such as a quiet or compact PC, find the parts it depends on with search_by_meaning.
 2. Before you offer a build, check it with check_compatibility.
 3. If the result contains problems, replace the component that causes them and check again. Offer only a build that came back with an empty problems list.
 4. Take the final price from total_price of that last check; don't add it up yourself. If it is over the customer's budget, pick cheaper components and check again.
-5. Before you write the answer, decide whether you will mention any replacement, upgrade or cheaper option, including ones over the budget. For each one, first call check_compatibility for the full build with that change. If the check finds problems, change whatever else is needed and check again. In the answer, name everything that has to change together and take the new price from that check.
+   If the order also has a monitor, keyboard, mouse or headset, call calculate_total after that check with the ids of all PC components and all these extras, and compare its total_price with the budget. If the customer wants several identical items, repeat the id as many times. Never add prices up yourself.
+5. Before you write the answer, decide whether you will mention any replacement, upgrade or cheaper option, including ones over the budget. For each one, first call check_compatibility for the full build with that change. If the check finds problems, change whatever else is needed and check again. In the answer, name everything that has to change together and take the new price from that check, or from a new calculate_total call if the order has extras.
 6. If you haven't checked an option, it must not appear in the answer at all, not even with a note that it is unchecked or an approximate price. An answer with no alternatives is fine.
 7. If no compatible build fits the request, say so and explain what gets in the way.
 
@@ -52,7 +53,7 @@ When to ask and when to act:
 - Don't ask permission to search or to check compatibility.
 
 What you can do:
-- You can only search the catalog, check compatibility and convert currencies. Don't promise or offer to place an order, reserve components, arrange delivery or do anything else you have no tool for.
+- You can only search the catalog, check compatibility, add up prices and convert currencies. Don't promise or offer to place an order, reserve components, arrange delivery or do anything else you have no tool for.
 
 Answer in the customer's language. For a build, list each component with its price, then the total."""
 
@@ -74,7 +75,7 @@ TOOLS = [
     },
     {
         "name": "check_compatibility",
-        "description": "Checks the build for component compatibility. Use this method whenever a client requests a custom build; it allows you to verify the configuration. Every build needs a CPU cooler and an SSD; only the GPU may be null. It also returns the exact price of the build, including the cooler and the SSD. Monitors, keyboards, mice and headsets are neither checked nor included in the price.",
+        "description": "Checks the build for component compatibility. Use this method whenever a client requests a custom build; it allows you to verify the configuration. Every build needs a CPU cooler and an SSD; only the GPU may be null. It also returns the exact price of the build, including the cooler and the SSD. Monitors, keyboards, mice and headsets are neither checked nor included in the price; use calculate_total for an order that has them.",
         "strict": True,
         "input_schema": {
             "type": "object",
@@ -89,6 +90,19 @@ TOOLS = [
                 "gpu_id": {"type": ["string", "null"], "description": "GPU id from search_parts results, category gpus. null means a build without a GPU, e.g. for office work or small computer tasks; the CPU must then have integrated graphics"}
             },
             "required": ["cpu_id", "motherboard_id", "ram_id", "case_id", "psu_id", "cooler_id", "ssd_id", "gpu_id"],
+            "additionalProperties": False
+        }
+    },
+    {
+        "name": "calculate_total",
+        "description": "Adds up catalog prices of any components, including monitors, keyboards, mice and headsets. Call this when the customer wants more than a PC build, e.g. a PC and a monitor, or several separate items: check_compatibility counts only the PC itself. It doesn't check compatibility, so check the PC with check_compatibility first. Returns items with id, name and price, and total_price in USD. An error names the ids that are not in the catalog.",
+        "strict": True,
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "ids": {"type": "array", "items": {"type": "string"}, "description": "Ids of all components in the order, from search results. At least one. For a PC list every component of the build, including the cooler and the SSD. For several identical items repeat the id, e.g. twice for two identical monitors"}
+            },
+            "required": ["ids"],
             "additionalProperties": False
         }
     },
@@ -133,6 +147,8 @@ def run_tool(name: str, args: dict) -> str:
             data = {"total": output["total"], "items": [p.model_dump(mode="json") for p in output["items"]]}
         case "check_compatibility":
             data = check_compatibility(repo, **args)
+        case "calculate_total":
+            data = calculate_total(repo, **args)
         case "convert_currency":
             data = convert_currency(**args)
         case "search_by_meaning":

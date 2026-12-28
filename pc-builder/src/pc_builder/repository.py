@@ -8,6 +8,9 @@ class PartsRepo(Protocol):
         ...
     def get(self, category: str, id: str) -> Component:
         ...
+    def get_many(self, ids: list[str]) -> list[Component]:
+        """Returns each found component once; repeated and unknown ids are up to the caller."""
+        ...
 
 class InMemoryRepo(PartsRepo):
     def __init__(self, catalog: Catalog):
@@ -26,3 +29,6 @@ class InMemoryRepo(PartsRepo):
             if component.id == id:
                 return component
         raise ValueError(f"component not found. id: {id}")
+
+    def get_many(self, ids: list[str]) -> list[Component]:
+        return [component for components in self._catalog.components.values() for component in components if component.id in ids]

@@ -92,8 +92,21 @@ def convert_currency(amount: float, from_currency: str, to_currency: str) -> dic
         "converted": converted
     }
 
+def calculate_total(repository: PartsRepo, ids: list[str]) -> dict:
+    if len(ids) == 0:
+        raise ValueError("empty ids list in calculate_total")
 
+    found = {component.id: component for component in repository.get_many(ids)}
+    unknown = [id for id in ids if id not in found]
+    if unknown:
+        raise ValueError(f"components not found. ids: {" ".join(unknown)}")
 
+    # get_many returns each component once, so go through ids to keep repeated ones
+    components = [found[id] for id in ids]
+    return {
+        "items": [{"id": c.id, "name": c.name, "price": c.price} for c in components],
+        "total_price": sum(c.price for c in components)
+    }
 
 def fetch_rate(from_currency: str, to_currency: str) -> float:
     try:
