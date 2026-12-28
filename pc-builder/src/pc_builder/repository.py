@@ -13,7 +13,7 @@ class InMemoryRepo(PartsRepo):
     def __init__(self, catalog: Catalog):
         self._catalog = catalog
 
-    def find(self, category: str, max_price: int) -> list[Component]:
+    def find(self, category: str, max_price: int | None) -> list[Component]:
         comps = self._catalog.components.get(category, [])
         res = sorted([p for p in comps if max_price is None or p.price <= max_price], key=lambda x: x.price)
         return res

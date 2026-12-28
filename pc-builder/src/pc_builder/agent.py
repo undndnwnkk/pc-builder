@@ -1,12 +1,15 @@
 from anthropic import Anthropic
 from dotenv import load_dotenv
 import json
+import os
 
 from pc_builder.validator import MODELS
 from pc_builder.tools import search_parts, check_compatibility, convert_currency
 from pc_builder.db import search_by_meaning, PostgresRepo
 
-repo = PostgresRepo()
+load_dotenv()
+
+repo = PostgresRepo(os.environ["VECTOR_URL"])
 
 AGENT_SYSTEM_PROMPT = """You are a consultant at a computer store. You put together PC builds from the store's catalog.
 
@@ -112,8 +115,6 @@ TOOLS = [
         }
     }
 ]
-
-load_dotenv()
 
 client = Anthropic()
 

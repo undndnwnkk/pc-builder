@@ -1,13 +1,13 @@
 import httpx
 
 from pc_builder.models import Component
-from pc_builder.validator import Catalog, MODELS
+from pc_builder.validator import MODELS
 from pc_builder.repository import PartsRepo
 
 FRANKFURTER_API_BASE_URL = "https://api.frankfurter.dev" 
 FRANKFURTER_API_TIMEOUT = 5
 
-def search_parts(repository: PartsRepo, category: str, max_price: int = None) -> list[Component]:
+def search_parts(repository: PartsRepo, category: str, max_price: int | None = None) -> list[Component]:
     if category not in MODELS:
         raise ValueError(f"unknown category {category}. available: {" ".join(MODELS)}")
     
