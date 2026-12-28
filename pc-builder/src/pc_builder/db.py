@@ -22,7 +22,7 @@ class PostgresRepo(PartsRepo):
         FROM components
         WHERE category = %s::text
         AND (%s::int IS NULL OR price <= %s::int)
-        ORDER BY price {sort_order}
+        ORDER BY price {sort_order}, id
         LIMIT %s::int
         """
 

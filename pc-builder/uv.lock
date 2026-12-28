@@ -270,8 +270,12 @@ dependencies = [
     { name = "ollama" },
     { name = "psycopg", extra = ["binary"] },
     { name = "pydantic" },
-    { name = "pytest" },
     { name = "python-dotenv" },
+]
+
+[package.dev-dependencies]
+dev = [
+    { name = "pytest" },
 ]
 
 [package.metadata]
@@ -281,9 +285,11 @@ requires-dist = [
     { name = "ollama", specifier = ">=0.6.5" },
     { name = "psycopg", extras = ["binary"], specifier = ">=3.3.11" },
     { name = "pydantic", specifier = ">=2.14.4" },
-    { name = "pytest", specifier = ">=9.2.0" },
     { name = "python-dotenv", specifier = ">=1.2.4" },
 ]
+
+[package.metadata.requires-dev]
+dev = [{ name = "pytest", specifier = ">=9.2.0" }]
 
 [[package]]
 name = "pluggy"
