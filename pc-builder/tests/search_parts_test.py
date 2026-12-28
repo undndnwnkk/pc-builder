@@ -13,19 +13,19 @@ def _create_catalog(*prices: int) -> InMemoryRepo:
 
 def test_search_parts_range() -> None:
     result = search_parts(_create_catalog(300, 900), "psus", 600)
-    assert [c.price for c in result] == [300]
+    assert [c.price for c in result["items"]] == [300]
 
 def test_search_parts_smaller() -> None:
     result = search_parts(_create_catalog(600), "psus", 600)
-    assert [c.price for c in result] == [600]
+    assert [c.price for c in result["items"]] == [600]
 
 def test_search_parts_first_cheap() -> None:
     result = search_parts(_create_catalog(501, 200, 399), "psus", 600)
-    assert [c.price for c in result] == [200, 399, 501]
+    assert [c.price for c in result["items"]] == [200, 399, 501]
 
 def test_search_parts_invalid_category() -> None:
     with pytest.raises(ValueError):
         search_parts(_create_catalog(100), "abcde", 400)
 
 def test_search_parts_empty_category() -> None:
-    assert search_parts(_create_catalog(100, 200), "cpus", 500) == []
+    assert search_parts(_create_catalog(100, 200), "cpus", 500)["items"] == []

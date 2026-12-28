@@ -7,11 +7,15 @@ from pc_builder.repository import PartsRepo
 FRANKFURTER_API_BASE_URL = "https://api.frankfurter.dev" 
 FRANKFURTER_API_TIMEOUT = 5
 
-def search_parts(repository: PartsRepo, category: str, max_price: int | None = None) -> list[Component]:
+def search_parts(repository: PartsRepo, category: str, max_price: int | None = None, order: str = "cheap", limit: int = 8) -> dict:
     if category not in MODELS:
         raise ValueError(f"unknown category {category}. available: {" ".join(MODELS)}")
     
-    return repository.find(category, max_price)
+    res = repository.find(category, max_price, order, limit)
+    return {
+        "total": res[1],
+        "items": res[0]
+    }
 
 def check_compatibility(repository: PartsRepo, cpu_id: str, motherboard_id: str, ram_id: str, case_id: str, psu_id: str, cooler_id: str, ssd_id: str, gpu_id: str | None = None) -> dict:
     cpu = repository.get("cpus",cpu_id)

@@ -129,7 +129,7 @@ def run_tool(name: str, args: dict) -> str:
     match name:
         case "search_parts":
             output = search_parts(repo, **args)
-            data = [p.model_dump(mode="json") for p in output]
+            data = {"total": output["total"], "items": [p.model_dump(mode="json") for p in output["items"]]}
         case "check_compatibility":
             data = check_compatibility(repo, **args)
         case "convert_currency":

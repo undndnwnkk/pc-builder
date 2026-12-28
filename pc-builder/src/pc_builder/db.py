@@ -15,18 +15,20 @@ class PostgresRepo(PartsRepo):
     def __init__(self, url: str):
         self._url = url
 
-    def find(self, category: str, max_price: int | None) -> list[Component]:
-        SQL = """
+    def find(self, category: str, max_price: int | None, order: str, limit: int) -> list[Component]:
+        sort_order = "ASC" if order == "cheap" else "DESC"
+        SQL = f"""
         SELECT id, category, name, price, description, specs
         FROM components
         WHERE category = %s::text
         AND (%s::int IS NULL OR price <= %s::int)
-        ORDER BY price
+        ORDER BY price {sort_order}
+        LIMIT %s::int
         """
 
         try:
             with psycopg.connect(self._url, row_factory=dict_row) as conn:
-                rows = conn.execute(SQL, (category, max_price, max_price)).fetchall()
+                rows = conn.execute(SQL, (category, max_price, max_price, limit)).fetchall()
         except psycopg.Error as e:
             raise ValueError("search is temporarily unavailable") from e
 
