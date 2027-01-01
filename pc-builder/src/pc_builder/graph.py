@@ -3,6 +3,7 @@ from dotenv import load_dotenv
 from typing import Annotated, TypedDict
 import operator
 from langgraph.graph import END, START, StateGraph
+from langgraph.types import Command, interrupt
 import os
 import psycopg
 from psycopg.rows import dict_row
@@ -10,7 +11,8 @@ from langgraph.checkpoint.postgres import PostgresSaver
 import sys
 
 
-from pc_builder.agent import TOOLS, AGENT_SYSTEM_PROMPT, run_tool
+from pc_builder.agent import TOOLS, AGENT_SYSTEM_PROMPT, run_tool, repo
+from pc_builder.tools import calculate_total
 
 load_dotenv()
 
@@ -21,6 +23,7 @@ saver.setup()
 
 class State(TypedDict):
     messages: Annotated[list[dict], operator.add]
+    answer: str
 
 def call_model(state: State) -> dict:
     res = client.messages.create(
@@ -38,12 +41,16 @@ def call_tool(state: State) -> dict:
     for block in state["messages"][-1]["content"]:
         if block["type"] == "tool_use":
             print(block["name"], block["input"])
-            try:
-                answer = run_tool(block["name"], block["input"])
+            if block["name"] == "place_order" and state["answer"] != "yes":
+                answer = "The customer was asked to confirm this order and answered no. Nothing is broken, the order was not placed. Ask what they would like to change."
                 is_error = False
-            except ValueError as e:
-                answer = str(e)
-                is_error = True
+            else:
+                try:
+                    answer = run_tool(block["name"], block["input"])
+                    is_error = False
+                except ValueError as e:
+                    answer = str(e)
+                    is_error = True
             results.append({
                 "type": "tool_result",
                 "tool_use_id": block["id"],
@@ -52,30 +59,48 @@ def call_tool(state: State) -> dict:
             })
     return {"messages": [{"role": "user", "content": results}]}
 def next_step(state: State) -> str:
-    for block in state["messages"][-1]["content"]:
-        if block["type"] == "tool_use":
-            return "tool"
-
+    names = [block["name"] for block in state["messages"][-1]["content"] if block["type"] == "tool_use"]
+    if "place_order" in names:
+        return "confirm"
+    if names:
+        return "tool"
     return "end"
+
+def ask_human(state: State) -> dict:
+    for block in state["messages"][-1]["content"]:
+        if block["type"] == "tool_use" and block["name"] == "place_order":
+            ids = block["input"]["ids"]
+            price = calculate_total(repo, ids)["total_price"]
+            answer = interrupt(f"Are you sure to proceed with ${price}? (yes/no)")
+            return {"answer": answer}
+    return {"answer": ""}
+
 
 builder = StateGraph(State)
 builder.add_node("call_model", call_model)
 builder.add_node("call_tool", call_tool)
+builder.add_node("ask_human", ask_human)
 builder.add_edge(START, "call_model")
 builder.add_conditional_edges(
     "call_model",
     next_step,
     {
         "tool": "call_tool",
+        "confirm": "ask_human",
         "end": END
     }
 )
 builder.add_edge("call_tool", "call_model")
+builder.add_edge("ask_human", "call_tool")
 
 graph = builder.compile(checkpointer=saver)
 
 def run_graph(text: str, thread_id: str) -> str:
-    result = graph.invoke({"messages": [{"role": "user", "content": text}]}, {"recursion_limit": 20, "configurable": {"thread_id": thread_id}})
+    config = {"recursion_limit": 20, "configurable": {"thread_id": thread_id}}
+    result = graph.invoke({"messages": [{"role": "user", "content": text}]}, config)
+    while "__interrupt__" in result:
+        print(result["__interrupt__"][0].value)
+        result = graph.invoke(Command(resume=input("> ")), config)
     last = result["messages"][-1]
     results = []
     for block in last["content"]:
@@ -84,6 +109,6 @@ def run_graph(text: str, thread_id: str) -> str:
 
     return " ".join(results)
 if __name__ == "__main__":
-    print(run_graph(sys.argv[1], "lev"))
+    print(run_graph(sys.argv[1], "order-2"))
 
     
