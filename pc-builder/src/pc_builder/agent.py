@@ -166,6 +166,7 @@ def run_tool(name: str, args: dict) -> str:
             data = search_by_meaning(**args)
         case "place_order":
             data = place_order(repo, **args)
+            repo.save_order(data["order_id"], data["items"], data["total_price"])
         case _:
             raise ValueError(f"unknown tool: {name}")
 

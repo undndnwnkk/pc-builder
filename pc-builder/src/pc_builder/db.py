@@ -3,6 +3,7 @@ import psycopg
 from psycopg.rows import dict_row
 import os
 from dotenv import load_dotenv
+from psycopg.types.json import Jsonb
 
 from pc_builder.embeddings import embed
 from pc_builder.repository import PartsRepo
@@ -67,6 +68,18 @@ class PostgresRepo(PartsRepo):
             raise ValueError("search is temporarily unavailable") from e
 
         return [self._to_component(row["category"], row) for row in rows]
+
+    def save_order(self, order_id, items, total_price) -> None:
+        SQL = """
+        INSERT INTO orders(id, items, total_price)
+        VALUES (%s, %s, %s::int)
+        """
+
+        try:
+            with psycopg.connect(self._url, row_factory=dict_row) as conn:
+                _ = conn.execute(SQL, (order_id, Jsonb(items), total_price))
+        except psycopg.Error as e:
+            raise ValueError("order was not saved") from e
 
     def _to_component(self, category: str, row: dict) -> Component:
         return MODELS[category].model_validate({

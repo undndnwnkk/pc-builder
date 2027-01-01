@@ -49,6 +49,7 @@ def call_tool(state: State) -> dict:
                     answer = run_tool(block["name"], block["input"])
                     is_error = False
                 except ValueError as e:
+                    print("tool error:", e, "| cause:", e.__cause__)
                     answer = str(e)
                     is_error = True
             results.append({
@@ -111,6 +112,6 @@ def run_graph(text: str, thread_id: str) -> str:
 
     return " ".join(results)
 if __name__ == "__main__":
-    print(run_graph(sys.argv[1], "order-3"))
+    print(run_graph(sys.argv[1], "order-4"))
 
     
