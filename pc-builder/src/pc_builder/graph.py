@@ -3,6 +3,8 @@ from dotenv import load_dotenv
 from typing import Annotated, TypedDict
 import operator
 from langgraph.graph import END, START, StateGraph
+from langgraph.checkpoint.memory import InMemorySaver
+
 
 from pc_builder.agent import TOOLS, AGENT_SYSTEM_PROMPT, run_tool
 
@@ -49,24 +51,24 @@ def next_step(state: State) -> str:
 
     return "end"
 
-def run_graph(text: str) -> str:
-    builder = StateGraph(State)
-    builder.add_node("call_model", call_model)
-    builder.add_node("call_tool", call_tool)
-    builder.add_edge(START, "call_model")
-    builder.add_conditional_edges(
-        "call_model",
-        next_step,
-        {
-            "tool": "call_tool",
-            "end": END
-        }
-    )
-    builder.add_edge("call_tool", "call_model")
+builder = StateGraph(State)
+builder.add_node("call_model", call_model)
+builder.add_node("call_tool", call_tool)
+builder.add_edge(START, "call_model")
+builder.add_conditional_edges(
+    "call_model",
+    next_step,
+    {
+        "tool": "call_tool",
+        "end": END
+    }
+)
+builder.add_edge("call_tool", "call_model")
 
-    graph = builder.compile()
+graph = builder.compile(checkpointer=InMemorySaver())
 
-    result = graph.invoke({"messages": [{"role": "user", "content": text}]}, {"recursion_limit": 20})
+def run_graph(text: str, thread_id: str) -> str:
+    result = graph.invoke({"messages": [{"role": "user", "content": text}]}, {"recursion_limit": 20, "configurable": {"thread_id": thread_id}})
     last = result["messages"][-1]
     results = []
     for block in last["content"]:
@@ -75,6 +77,8 @@ def run_graph(text: str) -> str:
 
     return " ".join(results)
 if __name__ == "__main__":
-    print(run_graph("Игровой ПК за 1000 долларов"))
+    print(run_graph("Найди процессор до 200 долларов", "a"))
+    print(run_graph("А подешевле?", "a"))      # должен понять, что речь о процессорах
+    print(run_graph("А подешевле?", "b"))
 
     
