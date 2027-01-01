@@ -40,11 +40,14 @@ def call_tool(state: State) -> dict:
     results = []
     for block in state["messages"][-1]["content"]:
         if block["type"] == "tool_use":
-            print(block["name"], block["input"])
-            if block["name"] == "place_order" and state["answer"] != "yes":
+            if block["name"] == "place_order" and state["answer"] == "failed":
+                answer = "The total could not be calculated, so the customer was not asked to confirm and the order was not placed. Check that all ids come from search results before you try again."
+                is_error = True
+            elif block["name"] == "place_order" and state["answer"] != "yes":
                 answer = "The customer was asked to confirm this order and answered no. Nothing is broken, the order was not placed. Ask what they would like to change."
                 is_error = False
             else:
+                print(block["name"], block["input"])
                 try:
                     answer = run_tool(block["name"], block["input"], block["id"])
                     is_error = False
@@ -59,6 +62,7 @@ def call_tool(state: State) -> dict:
                 "is_error": is_error
             })
     return {"messages": [{"role": "user", "content": results}]}
+
 def next_step(state: State) -> str:
     names = [block["name"] for block in state["messages"][-1]["content"] if block["type"] == "tool_use"]
     if "place_order" in names:
@@ -68,14 +72,19 @@ def next_step(state: State) -> str:
     return "end"
 
 def ask_human(state: State) -> dict:
+    ids = []
     for block in state["messages"][-1]["content"]:
         if block["type"] == "tool_use" and block["name"] == "place_order":
-            ids = block["input"]["ids"]
-            price = calculate_total(repo, ids)["total_price"]
-            answer = interrupt(f"Are you sure to proceed with ${price}? (yes/no)")
-            return {"answer": answer}
-    return {"answer": ""}
+            ids.extend(block["input"]["ids"])
 
+    try:
+        price = calculate_total(repo, ids)["total_price"]
+    except ValueError as e:
+        print("tool error:", e, "| cause:", e.__cause__)
+        return {"answer": "failed"}
+
+    answer = interrupt(f"Are you sure to proceed with ${price}? (yes/no)")
+    return {"answer": answer}
 
 builder = StateGraph(State)
 builder.add_node("call_model", call_model)
@@ -111,7 +120,6 @@ def run_graph(text: str, thread_id: str) -> str:
             results.append(block["text"])
 
     return " ".join(results)
-if __name__ == "__main__":
-    print(run_graph(sys.argv[1], "order-4"))
 
-    
+if __name__ == "__main__":
+    print(run_graph(sys.argv[1], sys.argv[2]))
