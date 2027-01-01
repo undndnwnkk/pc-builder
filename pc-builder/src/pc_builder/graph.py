@@ -97,6 +97,8 @@ graph = builder.compile(checkpointer=saver)
 
 def run_graph(text: str, thread_id: str) -> str:
     config = {"recursion_limit": 20, "configurable": {"thread_id": thread_id}}
+    if graph.get_state(config).interrupts:
+        graph.invoke(Command(resume="no"), config)
     result = graph.invoke({"messages": [{"role": "user", "content": text}]}, config)
     while "__interrupt__" in result:
         print(result["__interrupt__"][0].value)
@@ -109,6 +111,6 @@ def run_graph(text: str, thread_id: str) -> str:
 
     return " ".join(results)
 if __name__ == "__main__":
-    print(run_graph(sys.argv[1], "order-2"))
+    print(run_graph(sys.argv[1], "order-3"))
 
     
