@@ -3,7 +3,7 @@ import httpx
 from pc_builder.models import Component, SSDFormFactor
 from pc_builder.validator import MODELS
 from pc_builder.repository import PartsRepo
-from uuid import uuid4
+from uuid import uuid5, NAMESPACE_URL
 
 FRANKFURTER_API_BASE_URL = "https://api.frankfurter.dev" 
 FRANKFURTER_API_TIMEOUT = 5
@@ -109,11 +109,11 @@ def calculate_total(repository: PartsRepo, ids: list[str]) -> dict:
         "total_price": sum(c.price for c in components)
     }
 
-def place_order(repository: PartsRepo, ids: list[str]) -> dict:
+def place_order(repository: PartsRepo, call_id: str, ids: list[str]) -> dict:
     total = calculate_total(repository, ids)
 
     return {
-        "order_id": str(uuid4()),
+        "order_id": str(uuid5(NAMESPACE_URL, call_id)),
         "items": total["items"],
         "total_price": total["total_price"]
     }

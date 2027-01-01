@@ -46,7 +46,7 @@ def call_tool(state: State) -> dict:
                 is_error = False
             else:
                 try:
-                    answer = run_tool(block["name"], block["input"])
+                    answer = run_tool(block["name"], block["input"], block["id"])
                     is_error = False
                 except ValueError as e:
                     print("tool error:", e, "| cause:", e.__cause__)
@@ -98,8 +98,8 @@ graph = builder.compile(checkpointer=saver)
 
 def run_graph(text: str, thread_id: str) -> str:
     config = {"recursion_limit": 20, "configurable": {"thread_id": thread_id}}
-    if graph.get_state(config).interrupts:
-        graph.invoke(Command(resume="no"), config)
+    while (state := graph.get_state(config)).next:
+        graph.invoke(Command(resume="no") if state.interrupts else None, config)
     result = graph.invoke({"messages": [{"role": "user", "content": text}]}, config)
     while "__interrupt__" in result:
         print(result["__interrupt__"][0].value)

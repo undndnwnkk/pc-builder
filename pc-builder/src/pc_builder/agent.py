@@ -151,7 +151,7 @@ TOOLS = [
     }
 ]
 
-def run_tool(name: str, args: dict) -> str:
+def run_tool(name: str, args: dict, call_id: str) -> str:
     match name:
         case "search_parts":
             output = search_parts(repo, **args)
@@ -165,7 +165,7 @@ def run_tool(name: str, args: dict) -> str:
         case "search_by_meaning":
             data = search_by_meaning(**args)
         case "place_order":
-            data = place_order(repo, **args)
+            data = place_order(repo, call_id, **args)
             repo.save_order(data["order_id"], data["items"], data["total_price"])
         case _:
             raise ValueError(f"unknown tool: {name}")

@@ -73,6 +73,7 @@ class PostgresRepo(PartsRepo):
         SQL = """
         INSERT INTO orders(id, items, total_price)
         VALUES (%s, %s, %s::int)
+        ON CONFLICT (id) DO NOTHING
         """
 
         try:
