@@ -1,10 +1,9 @@
-from anthropic import Anthropic
 from dotenv import load_dotenv
 import json
 import os
 
 from pc_builder.validator import MODELS
-from pc_builder.tools import search_parts, check_compatibility, convert_currency, calculate_total
+from pc_builder.tools import search_parts, check_compatibility, convert_currency, calculate_total, place_order
 from pc_builder.db import search_by_meaning, PostgresRepo
 
 load_dotenv()
@@ -53,7 +52,8 @@ When to ask and when to act:
 - Don't ask permission to search or to check compatibility.
 
 What you can do:
-- You can only search the catalog, check compatibility, add up prices and convert currencies. Don't promise or offer to place an order, reserve components, arrange delivery or do anything else you have no tool for.
+- You can only search the catalog, check compatibility, add up prices, convert currencies and place orders. Don't promise or offer to reserve components, arrange delivery or do anything else you have no tool for.
+- Call place_order only when the customer has clearly asked to place the order. Asking for a build, asking about the price or saying they like a build is not such a request.
 
 Answer in the customer's language. For a build, list each component with its price, then the total."""
 
@@ -135,10 +135,21 @@ TOOLS = [
             "required": ["query", "category", "max_price"],
             "additionalProperties": False
         }
+    },
+    {
+        "name": "place_order",
+        "description": "Places an order for the given components. Call this only when the customer has clearly asked to place the order, e.g. 'place the order' or 'I'll take it, order it'. A request to pick a build, a question about the price or saying that a build looks good is not a request to order. It doesn't check compatibility, so for a PC first make sure that check_compatibility returned an empty problems list for exactly this build. Every call creates a new order, so call it once per order. Returns order_id, items with id, name and price, and total_price in USD. An error means the order was not placed; if some ids are not in the catalog, it names them.",
+        "strict": True,
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "ids": {"type": "array", "items": {"type": "string"}, "description": "Ids of all components in the order, from search results. At least one. For a PC list every component of the build, including the cooler and the SSD. For several identical items repeat the id, e.g. twice for two identical monitors"}
+            },
+            "required": ["ids"],
+            "additionalProperties": False
+        }
     }
 ]
-
-client = Anthropic()
 
 def run_tool(name: str, args: dict) -> str:
     match name:
@@ -153,57 +164,9 @@ def run_tool(name: str, args: dict) -> str:
             data = convert_currency(**args)
         case "search_by_meaning":
             data = search_by_meaning(**args)
+        case "place_order":
+            data = place_order(repo, **args)
         case _:
             raise ValueError(f"unknown tool: {name}")
 
     return json.dumps(data, ensure_ascii=False)
-            
-
-def run_agent(text: str) -> str:
-    messages = [{"role": "user", "content": text}]
-    usage_info = []
-    for i in range(10):
-        res = client.messages.create(
-            model="claude-haiku-5-5",
-            max_tokens=4000,
-            tools=TOOLS,
-            system=AGENT_SYSTEM_PROMPT,
-            messages=messages
-        )
-        print(f"lap: {i+1}. input tokens: {res.usage.input_tokens}")
-        messages.append({"role": "assistant", "content": res.content})
-
-        usage_info.append(res.usage.input_tokens)
-        if res.stop_reason != "tool_use":
-            print("======================")
-            print()
-            for lap, tokens in enumerate(usage_info, start=1):
-                print(f"lap {lap} input tokens: {tokens}")
-            print()
-            print(f"overall input tokens: {sum(usage_info)}")
-            print("======================")
-            return " ".join(block.text for block in res.content if block.type == "text")
-
-        results = []
-        for block in res.content:
-            if block.type == "tool_use":
-                print(block.name, block.input)
-                try:
-                    tool_res = run_tool(block.name, block.input)
-                    is_error = False
-                except ValueError as e:
-                    is_error = True
-                    tool_res = str(e)
-
-                print(tool_res)
-                results.append({
-                    "type": "tool_result",
-                    "tool_use_id": block.id,
-                    "content": tool_res,
-                    "is_error": is_error
-                })
-        messages.append({"role": "user", "content": results})
-    raise RuntimeError("agent hasn't done this for 10 loops")
-
-if __name__ == "__main__":
-    print(run_agent("Игровой ПК за 1000 долларов"))
