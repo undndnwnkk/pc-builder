@@ -9,3 +9,10 @@ CREATE TABLE IF NOT EXISTS components (
     embedding vector(1024),
     specs JSONB NOT NULL
 );
+
+CREATE TABLE IF NOT EXISTS orders(
+    id uuid PRIMARY KEY,
+    items JSONB NOT NULL,
+    total_price INT NOT NULL CHECK(total_price > 0),
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
